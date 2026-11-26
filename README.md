@@ -6,7 +6,7 @@ Jempol product photos are the eight user-supplied `dist/assets/jempol-*.jpg` fil
 
 ## Edit content
 
-School socks have their own `dist/sekolah.html` detail page and custom pricing (`null` in `core.js`), based on specifications and order quantity. Prices display as "Harga custom" / "Custom pricing" in the catalogue, estimator, CSV and WhatsApp draft, with a request-a-quote action. No fixed school prices, sizes or colours have been confirmed. The category uses `dist/assets/school-placeholder.svg` as a temporary illustration; replace the school image in `catalog.js` and `core.js` when its product photo is available, then run `npm run sync:catalog`.
+School socks have their own `dist/sekolah.html` detail page and custom pricing (`null` in `core.js`), based on specifications and order quantity. Prices display as "Harga custom" / "Custom pricing" in the catalogue, estimator, CSV and WhatsApp draft, with a request-a-quote action. No fixed school prices, sizes or colours have been confirmed. The school collection, detail page and price list use the supplied `dist/assets/kaus-kaki-sekolah.jpg` photo. Replace this file to update the image, keeping its filename. Refresh for local changes; publish the updated files for changes on the public website.
 
 - `dist/index.html`: Indonesian content and page structure.
 - `dist/content.js`: English content and runtime messages.

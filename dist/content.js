@@ -1,7 +1,7 @@
 export const en = {
   schoolName: 'School socks', requestQuote: 'Request a quote',
-  schoolImageAlt: 'Illustration representing the school socks collection',
-  schoolPhotoNote: 'Contact us for product photos and available styles.',
+  schoolImageAlt: 'Product photo of Feelsoft school socks',
+  schoolPhotoNote: 'School sock examples. Confirm the design and order details with our team.',
   schoolDetailsNote: 'Pricing is tailored to your specifications and order quantity. Confirm colours, sizes and the final quote per dozen with our team.',
   splitPhotoAlt: 'Product photo of Feelsoft plain cream split-toe socks',
   splitPhotoNote: 'Product photos follow your style and pattern selection. Changing the size does not change the photo.',
@@ -66,7 +66,7 @@ export const en = {
   faq1q: 'Are all prices per dozen?', faq1a: 'Yes. Every price and order quantity on this website is expressed in dozens. One dozen contains 12 pairs of socks.',
   faq2q: 'What is the minimum order?', faq2a: 'Minimum quantities depend on the style and availability. Share your preferred product and quantity with us so we can confirm the details.',
   faq3q: 'Do you ship internationally?', faq3a: 'Yes. Feelsoft ships across Indonesia and internationally. Shipping costs, estimated delivery times and destination requirements will be confirmed with your order.',
-  faq4q: 'How do I check the actual product?', faq4a: 'Ask for actual product photos, sizes, colours, materials and availability on WhatsApp before confirming your order. The split-toe collection uses supplied product photos; other collections still use concept illustrations.',
+  faq4q: 'How do I check the actual product?', faq4a: 'Ask for actual product photos, sizes, colours, materials and availability on WhatsApp before confirming your order. The split-toe and school collections use supplied product photos; other collections still use concept illustrations.',
   closingEyebrow: 'YOUR NEXT STEP, WITH FEELSOFT', closingTitle: 'Your choice of socks.<br>Our first conversation.', closingCta: 'Let’s start talking',
   footerTagline: 'For every step.<br>For every possibility.', footerExplore: 'EXPLORE', howNav: 'How to order', footerFind: 'FIND US', address: 'Penjaringan, North Jakarta<br>Indonesia', mapLink: 'View the area', footerTalk: 'LET’S TALK', footerShipping: 'Indonesia & worldwide', footerUnit: 'All prices are per dozen.', prototypeNotes: 'References & prototype notes',
   orderEyebrow: 'ONE STEP CLOSER', orderTitle: 'Let’s talk about your order.', closeLabel: 'Close', quantityLabel: 'Quantity (dozen)', nameLabel: 'Name / business (optional)', namePlaceholder: 'Your name', destinationLabel: 'Destination city & country', destinationPlaceholder: 'e.g. Singapore, Singapore', notesLabel: 'Anything else? (optional)', notesPlaceholder: 'Sizes, colours or your questions',
