@@ -22,3 +22,6 @@ body[data-family=school] .detail-image>img{object-fit:contain}
 body[data-family=school] .detail-total output{font-size:1.125rem;letter-spacing:0}
 @media(max-width:520px){body[data-family=school] .detail-quantity-row{flex-wrap:wrap}body[data-family=school] .detail-total{text-align:left}}
 .detail-gallery #detail-patterns{margin:20px 0 0}
+.family-art-photo{background:#fff}
+body .detail-image.detail-image-product{aspect-ratio:1;background:#fff;border:1px solid var(--line)}
+.detail-image-product>img{object-fit:contain}
