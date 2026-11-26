@@ -80,13 +80,14 @@ test('each MK page exposes only its own colours and updates the exact price for 
   }
 });
 
-test('Casual and Mesh photos follow all ten colours, language changes and restored product links',()=>{
+test('Casual, Mesh and Mini photos follow all fourteen colours, language changes and restored product links',()=>{
   const photos={
     casual:[['casual-mix-brown','mk-casual-mix-cokelat.jpg'],['casual-mix','mk-casual-mix.jpg'],['casual-black','mk-casual-hitam.jpg'],['casual-navy','mk-casual-navy.jpg'],['casual-dark-grey','mk-casual-abu-tua.jpg'],['casual-light-grey','mk-casual-abu-muda.jpg']],
-    mesh:[['mesh-navy','mk-mesh-navy.jpg'],['mesh-black','mk-mesh-hitam.jpg'],['mesh-light-grey','mk-mesh-abu-muda.jpg'],['mesh-white','mk-mesh-putih.jpg']]
+    mesh:[['mesh-navy','mk-mesh-navy.jpg'],['mesh-black','mk-mesh-hitam.jpg'],['mesh-light-grey','mk-mesh-abu-muda.jpg'],['mesh-white','mk-mesh-putih.jpg']],
+    mini:[['mini-white','mk-mini-putih.jpg'],['mini-black','mk-mini-hitam.jpg'],['mini-navy','mk-mini-navy.jpg'],['mini-light-grey','mk-mini-abu-muda.jpg']]
   };
   const home=setup();try{
-    for(const [family,filename] of [['casual','mk-casual-hitam.jpg'],['mesh','mk-mesh-navy.jpg']]){
+    for(const [family,filename] of [['casual','mk-casual-hitam.jpg'],['mesh','mk-mesh-navy.jpg'],['mini','mk-mini-hitam.jpg']]){
       const card=home.d.querySelector(`[data-family-card="${family}"]`);
       assert.equal(card.querySelector('img').getAttribute('src'),'assets/'+filename);
       assert.equal(card.querySelector('.family-image-note'),null);

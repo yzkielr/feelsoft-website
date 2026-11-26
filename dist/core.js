@@ -16,10 +16,10 @@ export const algoProducts = Object.freeze([
   { id: 'mesh-black', category: 'mesh', name: { id: 'MK Mesh Hitam', en: 'MK Mesh Black' }, priceIdr: 26000, image: 'assets/mk-mesh-hitam.jpg' },
   { id: 'mesh-light-grey', category: 'mesh', name: { id: 'MK Mesh Abu Muda', en: 'MK Mesh Light Grey' }, priceIdr: 26000, image: 'assets/mk-mesh-abu-muda.jpg' },
   { id: 'mesh-white', category: 'mesh', name: { id: 'MK Mesh Putih', en: 'MK Mesh White' }, priceIdr: 26500, image: 'assets/mk-mesh-putih.jpg' },
-  { id: 'mini-white', category: 'mini', name: { id: 'MK Mini Putih', en: 'MK Mini White' }, priceIdr: 26500 },
-  { id: 'mini-black', category: 'mini', name: { id: 'MK Mini Hitam', en: 'MK Mini Black' }, priceIdr: 26000 },
-  { id: 'mini-navy', category: 'mini', name: { id: 'MK Mini Navy', en: 'MK Mini Navy' }, priceIdr: 26000 },
-  { id: 'mini-light-grey', category: 'mini', name: { id: 'MK Mini Abu Muda', en: 'MK Mini Light Grey' }, priceIdr: 26000 }
+  { id: 'mini-white', category: 'mini', name: { id: 'MK Mini Putih', en: 'MK Mini White' }, priceIdr: 26500, image: 'assets/mk-mini-putih.jpg' },
+  { id: 'mini-black', category: 'mini', name: { id: 'MK Mini Hitam', en: 'MK Mini Black' }, priceIdr: 26000, image: 'assets/mk-mini-hitam.jpg' },
+  { id: 'mini-navy', category: 'mini', name: { id: 'MK Mini Navy', en: 'MK Mini Navy' }, priceIdr: 26000, image: 'assets/mk-mini-navy.jpg' },
+  { id: 'mini-light-grey', category: 'mini', name: { id: 'MK Mini Abu Muda', en: 'MK Mini Light Grey' }, priceIdr: 26000, image: 'assets/mk-mini-abu-muda.jpg' }
 ]);
 
 export const products = Object.freeze([
