@@ -56,6 +56,7 @@ function preparePage(doc, page) {
   }
   if(!doc.querySelector('link[href="catalog.css"]')) { const link=doc.createElement('link');link.rel='stylesheet';link.href='catalog.css';doc.head.append(link); }
   updateOptions(doc);
+  for(const button of doc.querySelectorAll('button[data-order], #detail-order, #estimate-order, .submit-order, a.button[href^="https://wa.me/"]')) button.classList.add('button-whatsapp');
   for(const el of doc.querySelectorAll('[data-price]')) {
     const amount = el.dataset.variant ? unitPrice(el.dataset.price,el.dataset.variant,el.dataset.size) : minimumPrice(el.dataset.price);
     el.textContent=money(amount);
