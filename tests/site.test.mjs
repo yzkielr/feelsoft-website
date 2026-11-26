@@ -33,7 +33,7 @@ function setup(page='index.html', lang='id', query='') {
 }
 
 test('all supplied prices and lengths stay exact, with every transaction in dozens',()=>{
-  assert.equal(core.algoProducts.length,14);assert.equal(core.priceRows().length,30);
+  assert.equal(core.algoProducts.length,14);assert.equal(core.priceRows().filter(row=>row.priceIdr!==null).length,30);
   for(const [id,name,amount] of mkPrices){assert.equal(core.products.find(p=>p.id===id).name.id,name);assert.equal(core.unitPrice(id),amount);assert.equal(core.estimate(id,12),amount*12);}
   for(const [variant,size,amount] of skmPrices){assert.equal(core.unitPrice('split',variant,size),amount);assert.equal(core.estimate('split',12,variant,size),amount*12);}
   assert.equal(core.estimate('kids',12),312000);assert.deepEqual(core.sizes.map(s=>s.length),['26–28 cm','34–36 cm','40 cm']);
@@ -127,6 +127,41 @@ test('confirmed split-toe colours remain distinct through language, links, forms
   }finally{dom.window.close();}
 });
 
+test('supplied Jempol photos follow variants and pattern selections reach the WhatsApp draft',()=>{
+  const {dom,d,opened,event}=setup('jempol.html');try{
+    for(const [variant,image] of Object.entries(core.splitPhotos)){
+      d.querySelector(`[data-detail-variant="${variant}"]`).click();
+      assert.equal(d.querySelector('#detail-photo').getAttribute('src'),image);
+      assert.equal(d.querySelector('#detail-patterns').hidden,true);
+      assert.ok(existsSync(new URL('../dist/'+image,import.meta.url)));
+    }
+    d.querySelector('[data-detail-variant="pattern"]').click();
+    assert.equal(d.querySelector('#detail-patterns').hidden,false);
+    assert.equal(d.querySelectorAll('[data-detail-pattern]').length,4);
+    for(const pattern of core.splitPatterns){
+      d.querySelector(`[data-detail-pattern="${pattern.id}"]`).click();
+      assert.equal(d.querySelector('#detail-photo').getAttribute('src'),pattern.image);
+      assert.equal(d.querySelectorAll('[data-detail-pattern][aria-pressed="true"]').length,1);
+      assert.ok(existsSync(new URL('../dist/'+pattern.image,import.meta.url)));
+    }
+    assert.equal(new URL(dom.window.location.href).searchParams.get('pattern'),'04');
+    d.querySelector('[data-lang="en"]').click();
+    assert.match(d.querySelector('#detail-photo').alt,/Pattern 04/);
+    assert.match(d.querySelector('#detail-selected').textContent,/Pattern 04/);
+    d.querySelector('#detail-order').click();assert.equal(d.querySelector('#order-pattern').value,'04');
+    event('#order-destination','Singapore');d.querySelector('#order-form').dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));
+    assert.match(new URL(opened.at(-1)[0]).searchParams.get('text'),/Pattern choice: Pattern 04/);
+    event('#order-variant','plain','change');
+    assert.equal(d.querySelector('#order-pattern-field').hidden,true);
+    d.querySelector('#order-form').dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));
+    assert.doesNotMatch(new URL(opened.at(-1)[0]).searchParams.get('text'),/Pattern choice:/);
+  }finally{dom.window.close();}
+  const restored=setup('jempol.html','id','&variant=pattern&pattern=03&size=L');try{
+    assert.match(restored.d.querySelector('#detail-photo').src,/jempol-motif-03\.jpg$/);
+    assert.match(restored.d.querySelector('#detail-selected').textContent,/Motif 03/);
+  }finally{restored.dom.window.close();}
+});
+
 test('detail links restore valid selections and reject products from another collection',()=>{
   for(const [page,query,pattern] of [['mini.html','&product=mini-white',/26\.500/],['mini.html','&product=casual-black',/26\.000/],['jempol.html','&variant=pattern&size=L',/46\.000/],['jempol.html','&variant=unknown&size=XL',/41\.000/]]){
     const {dom,d}=setup(page,'id',query);try{assert.match(d.querySelector('#detail-price').textContent,pattern);}finally{dom.window.close();}
@@ -146,13 +181,49 @@ test('kids detail retains its price without invented colour or size options',()=
   const {dom,d,event}=setup('anak.html');try{assert.equal(d.querySelectorAll('[data-detail-product],[data-detail-size]').length,0);event('#detail-quantity','12');assert.match(d.querySelector('#detail-total').textContent,/312\.000/);}finally{dom.window.close();}
 });
 
-test('dedicated price list retains all 30 prices, estimator and full bilingual exports',async()=>{
+test('school socks request a quote in both languages without inventing prices or variants',()=>{
+  assert.equal(core.unitPrice('school'),null);
+  assert.equal(core.estimate('school',12),null);
+  assert.throws(()=>core.estimate('school',0));
+  for(const language of ['id','en']){
+    const {dom,d,event,opened}=setup('sekolah.html',language);try{
+      assert.equal(d.querySelectorAll('[data-detail-product],[data-detail-size],[data-detail-variant]').length,0);
+      assert.equal(d.querySelector('#detail-price').textContent,core.money(null,language));
+      event('#detail-quantity','12');
+      assert.equal(d.querySelector('#detail-total').textContent,core.money(null,language));
+      assert.equal(d.querySelector('#detail-exchange').hidden,true);
+      d.querySelector('#detail-order').click();
+      assert.equal(d.querySelector('#order-product').value,'school');
+      assert.equal(d.querySelector('#order-quantity').value,'12');
+      assert.equal(d.querySelector('#order-total').textContent,core.money(null,language));
+      assert.equal(d.querySelector('#order-variants').hidden,true);
+      event('#order-destination','Jakarta');
+      d.querySelector('#order-form').dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));
+      const message=new URL(opened.at(-1)[0]).searchParams.get('text');
+      assert.match(message,language==='en'?/Product: School socks/:/Produk: Kaus kaki sekolah/);
+      assert.match(message,language==='en'?/Quantity: 12 dozen/:/Jumlah: 12 lusin/);
+      assert.ok(message.includes(core.money(null,language)));
+      assert.doesNotMatch(message,/USD|Rp|Size \/ length:|Ukuran \/ panjang:|Variant:|Varian:/);
+      d.querySelector('.close-dialog').click();
+      const otherLanguage=language==='en'?'id':'en';
+      d.querySelector(`[data-lang="${otherLanguage}"]`).click();
+      assert.equal(d.querySelector('#detail-price').textContent,core.money(null,otherLanguage));
+      event('#detail-quantity','0');assert.equal(d.querySelector('#detail-order').disabled,true);
+    }finally{dom.window.close();}
+  }
+});
+
+test('dedicated price list retains all 30 prices plus a school quote, estimator and bilingual exports',async()=>{
   for(const language of ['id','en']){const {dom,d,event}=setup('pricelist.html',language);try{
     assert.equal(d.querySelectorAll('.algo-price-table tbody tr').length,14);assert.equal(d.querySelectorAll('[data-order-variant]').length,15);
     event('#estimate-product','split','change');event('#estimate-variant','pattern','change');event('#estimate-size','L','change');event('#estimate-qty','5');assert.equal(d.querySelector('#estimate-total').textContent,core.money(230000,language));
+    event('#estimate-product','school','change');assert.equal(d.querySelector('#estimate-total').textContent,core.money(null,language));assert.equal(d.querySelector('#estimate-variants').hidden,true);
+    assert.equal(d.querySelector('[data-price="school"]').textContent,core.money(null,language));
     let blob;dom.window.URL.createObjectURL=value=>{blob=value;return 'blob:test';};dom.window.URL.revokeObjectURL=()=>{};dom.window.HTMLAnchorElement.prototype.click=function(){};
     d.querySelector('#download-prices').click();const text=await new Promise((resolve,reject)=>{const reader=new dom.window.FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsText(blob);});
-    assert.equal(text.split('\r\n').filter(line=>line.includes(language==='en'?'"1 dozen"':'"1 lusin"')).length,30);
+    assert.equal(text.split('\r\n').filter(line=>line.includes(language==='en'?'"1 dozen"':'"1 lusin"')).length,31);
+    const schoolRow=text.split('\r\n').find(line=>line.includes(language==='en'?'"School socks"':'"Kaus kaki sekolah"'));
+    assert.ok(schoolRow.includes(core.money(null,language)));assert.doesNotMatch(schoolRow,/"(?:null|0|0\.00)"/);
     assert.equal(text.split('\r\n').filter(line=>/^"MK /.test(line)).length,14);
     if(language==='en')assert.match(text,/Indicative conversion/);else{assert.match(text,/"MK Mesh Putih".*"26500"/);assert.match(text,/"MK Casual Mix Cokelat".*"25500"/);}
   }finally{dom.window.close();}}

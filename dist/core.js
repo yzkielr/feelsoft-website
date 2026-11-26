@@ -24,7 +24,8 @@ export const algoProducts = Object.freeze([
 
 export const products = Object.freeze([
   { id: 'kids', category: 'kids', name: { id: 'Kaus kaki anak', en: 'Kids’ socks' }, priceIdr: 26000, image: 'assets/kids.webp' },
-  { id: 'split', category: 'split', name: { id: 'Kaus kaki jempol', en: 'Split-toe socks' }, priceIdr: null, image: 'assets/split.webp' },
+  { id: 'split', category: 'split', name: { id: 'Kaus kaki jempol', en: 'Split-toe socks' }, priceIdr: null, image: 'assets/jempol-cream-polos.jpg' },
+  { id: 'school', category: 'school', name: { id: 'Kaus kaki sekolah', en: 'School socks' }, priceIdr: null, image: 'assets/school-placeholder.svg' },
   ...algoProducts
 ]);
 
@@ -41,6 +42,17 @@ export const splitVariants = Object.freeze([
   { id: 'sole-white', labelKey: 'variantSoleWhite', name: { id: 'Putih telapak hitam', en: 'White with black soles' }, prices: { S: 42000, M: 43000, L: 44000 } },
   { id: 'pattern', labelKey: 'variantPattern', name: { id: 'Motif', en: 'Patterned' }, prices: { S: 43000, M: 44000, L: 46000 } }
 ]);
+
+export const splitPhotos = Object.freeze({
+  plain: 'assets/jempol-cream-polos.jpg',
+  'plain-black': 'assets/jempol-hitam-polos.jpg',
+  sole: 'assets/jempol-cream-telapak-hitam.jpg',
+  'sole-white': 'assets/jempol-putih-telapak-hitam.jpg'
+});
+
+export const splitPatterns = Object.freeze(['01', '02', '03', '04'].map(id => ({
+  id, name: { id: `Motif ${id}`, en: `Pattern ${id}` }, image: `assets/jempol-motif-${id}.jpg`
+})));
 
 export function unitPrice(productId, variantId, size) {
   const product = products.find(p => p.id === productId);
@@ -62,7 +74,7 @@ export function priceRows(lang = 'id') {
 }
 
 export function money(amountIdr, lang = 'id') {
-  if (amountIdr === null) return lang === 'en' ? 'Request price' : 'Minta harga';
+  if (amountIdr === null) return lang === 'en' ? 'Custom pricing' : 'Harga custom';
   if (!Number.isFinite(amountIdr) || amountIdr < 0) throw new RangeError('Invalid amount');
   return new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'id-ID', {
     style: 'currency', currency: lang === 'en' ? 'USD' : 'IDR',
@@ -79,10 +91,11 @@ export function parseQuantity(value) {
 
 export function estimate(productId, quantity, variantId, size) {
   const qty = parseQuantity(quantity);
-  return unitPrice(productId, variantId, size) * qty;
+  const price = unitPrice(productId, variantId, size);
+  return price === null ? null : price * qty;
 }
 
-export function orderMessage({ lang = 'id', productId = 'kids', quantity = 1, variantId, size, name = '', destination = '', notes = '' }) {
+export function orderMessage({ lang = 'id', productId = 'kids', quantity = 1, variantId, size, patternId = '', name = '', destination = '', notes = '' }) {
   const qty = parseQuantity(quantity);
   const p = products.find(p => p.id === productId);
   if (!p) throw new RangeError('Unknown product');
@@ -104,6 +117,11 @@ export function orderMessage({ lang = 'id', productId = 'kids', quantity = 1, va
   } else {
     lines.splice(2, 0, `${en ? 'Price per dozen' : 'Harga per lusin'}: ${money(p.priceIdr, lang)}`);
     if (en && algoProducts.some(product => product.id === productId)) lines.splice(2, 0, `Catalogue name (ID): ${p.name.id}`);
+  }
+  if (productId === 'split' && variantId === 'pattern' && patternId) {
+    const pattern = splitPatterns.find(item => item.id === patternId);
+    if (!pattern) throw new RangeError('Unknown pattern');
+    lines.push(`${en ? 'Pattern choice' : 'Pilihan motif'}: ${pattern.name[lang]}`);
   }
   if (name.trim()) lines.push(`${en ? 'Name / business' : 'Nama / usaha'}: ${name.trim().slice(0, 120)}`);
   if (destination.trim()) lines.push(`${en ? 'Delivery destination' : 'Tujuan pengiriman'}: ${destination.trim().slice(0, 180)}`);

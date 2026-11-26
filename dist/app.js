@@ -29,7 +29,7 @@ function setLanguage(value) {
   for (const el of $$('[data-lang]')) el.setAttribute('aria-pressed', String(el.dataset.lang === lang));
   for (const el of $$('[data-price]')) {
     const amount = el.dataset.variant ? unitPrice(el.dataset.price, el.dataset.variant, el.dataset.size) : minimumPrice(el.dataset.price);
-    el.textContent = (lang === 'en' ? '≈ ' : '') + money(amount, lang);
+    el.textContent = (lang === 'en' && amount !== null ? '≈ ' : '') + money(amount, lang);
   }
   for (const el of $$('[data-order-variant]')) {
     const variant = splitVariants.find(v => v.id === el.dataset.orderVariant).name[lang];
@@ -74,6 +74,7 @@ function updateOrderTotal() {
   if (!$('#order-product')) return;
   $('#order-variants').hidden = $('#order-product').value !== 'split';
   if ($('#order-pattern-note')) $('#order-pattern-note').hidden = $('#order-product').value !== 'split' || $('#order-variant').value !== 'pattern';
+  if ($('#order-pattern-field')) $('#order-pattern-field').hidden = $('#order-product').value !== 'split' || $('#order-variant').value !== 'pattern';
   try {
     const qty = parseQuantity($('#order-quantity').value);
     $('#order-total').textContent = money(estimate($('#order-product').value, qty, $('#order-variant').value, $('#order-size').value), lang);
@@ -85,13 +86,14 @@ function updateOrderTotal() {
 }
 
 function closeMenu() { $('#mobile-nav').hidden = true; $('.menu-toggle').setAttribute('aria-expanded', 'false'); }
-export function openOrder(productId = 'kids', quantity = 1, variantId = 'plain', size = 'S') {
+export function openOrder(productId = 'kids', quantity = 1, variantId = 'plain', size = 'S', patternId = '') {
   lastFocus = document.activeElement;
   closeMenu();
   $('#order-product').value = productId;
   $('#order-quantity').value = quantity;
   $('#order-variant').value = variantId;
   $('#order-size').value = size;
+  if ($('#order-pattern')) $('#order-pattern').value = patternId;
   updateOrderTotal();
   document.body.classList.add('dialog-open');
   $('#order-dialog').showModal();
@@ -136,14 +138,14 @@ $('#order-form').addEventListener('submit', event => {
   event.preventDefault();
   if (!$('#order-form').reportValidity()) return;
   try {
-    const url = whatsappUrl({ lang, productId: $('#order-product').value, quantity: $('#order-quantity').value, variantId: $('#order-variant').value, size: $('#order-size').value, name: $('#order-name').value, destination: $('#order-destination').value, notes: $('#order-notes').value });
+    const url = whatsappUrl({ lang, productId: $('#order-product').value, quantity: $('#order-quantity').value, variantId: $('#order-variant').value, size: $('#order-size').value, patternId: $('#order-pattern')?.value || '', name: $('#order-name').value, destination: $('#order-destination').value, notes: $('#order-notes').value });
     window.open(url, '_blank', 'noopener,noreferrer');
   } catch { $('#order-error').textContent = messages[lang].invalidQuantity; }
 });
 
 on('#download-prices', 'click', () => {
   const t = translations[lang];
-  const rows = [[t.tableProduct, t.variantLabel, t.sizeLabel, t.lengthLabel, t.tableUnit, t.tablePrice, lang === 'en' ? 'Currency' : 'Mata uang'], ...priceRows(lang).map(p => [p.product, p.variant, p.size, p.length, t.oneDozen, lang === 'en' ? (p.priceIdr / config.idrPerUsd).toFixed(2) : String(p.priceIdr), lang === 'en' ? 'USD' : 'IDR']), [], [t.priceNote]];
+  const rows = [[t.tableProduct, t.variantLabel, t.sizeLabel, t.lengthLabel, t.tableUnit, t.tablePrice, lang === 'en' ? 'Currency' : 'Mata uang'], ...priceRows(lang).map(p => [p.product, p.variant, p.size, p.length, t.oneDozen, p.priceIdr === null ? money(null, lang) : lang === 'en' ? (p.priceIdr / config.idrPerUsd).toFixed(2) : String(p.priceIdr), lang === 'en' ? 'USD' : 'IDR']), [], [t.priceNote]];
   if (lang === 'en') rows.push([`Indicative conversion: IDR ${config.idrPerUsd}/USD, ${config.rateDate}. Final USD quote to be confirmed.`, config.rateSource]);
   rows.push(['WhatsApp', 'https://wa.me/6282170002960']);
   const csv = '\ufeff' + rows.map(row => row.map(cell => '"' + String(cell).replaceAll('"', '""') + '"').join(',')).join('\r\n');

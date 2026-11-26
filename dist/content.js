@@ -1,7 +1,15 @@
 export const en = {
+  schoolName: 'School socks', requestQuote: 'Request a quote',
+  schoolImageAlt: 'Illustration representing the school socks collection',
+  schoolPhotoNote: 'Contact us for product photos and available styles.',
+  schoolDetailsNote: 'Pricing is tailored to your specifications and order quantity. Confirm colours, sizes and the final quote per dozen with our team.',
+  splitPhotoAlt: 'Product photo of Feelsoft plain cream split-toe socks',
+  splitPhotoNote: 'Product photos follow your style and pattern selection. Changing the size does not change the photo.',
+  choosePattern: 'Choose a pattern', patternConfirm: 'Confirm the pattern on WhatsApp',
+  pattern01: 'Pattern 01', pattern02: 'Pattern 02', pattern03: 'Pattern 03', pattern04: 'Pattern 04',
   variantPlainCream: 'Plain cream', variantPlainBlack: 'Plain black',
   variantSoleCream: 'Cream with black soles', variantSoleWhite: 'White with black soles',
-  patternNote: 'Several patterns are available. Describe your preferred pattern in the notes, or ask for photos of the available designs on WhatsApp.',
+  patternNote: 'Choose a pattern from the available photos. Confirm pattern and size availability on WhatsApp.',
   casualImageAlt: 'Concept illustration of navy MK Casual socks',
   meshImageAlt: 'Concept illustration of light grey MK Mesh socks',
   miniImageAlt: 'Concept illustration of white MK Mini socks',
@@ -29,7 +37,7 @@ export const en = {
   splitPriceTitle: 'Split-toe socks, your way.', splitPriceIntro: 'Choose your style and length. Every price below is per dozen.',
   splitTableCaption: 'Split-toe socks: prices per dozen by variant and size', choosePrice: 'Select a price to enquire about that variant and size.',
   splitRange: 'Five colour and style options. Sizes S, M and L.', splitChoices: 'Plain · Sole style · Patterned',
-  skip: 'Skip to content', announcement: 'From Jakarta, for every step.', shipShort: 'Shipping across Indonesia & worldwide',
+  skip: 'Skip to content', announcement: 'Wholesale socks, direct from the manufacturer.', shipShort: 'Shipping across Indonesia & worldwide',
   navCollection: 'Collection', navPrices: 'Price list', navAbout: 'About us', contact: 'Let’s talk', navLabel: 'Main navigation', menuLabel: 'Open menu',
   heroEyebrow: 'WHOLESALE SOCKS, BY FEELSOFT', heroLine1: 'Comfort for every step.', heroLine2: 'Direct from the manufacturer.',
   heroDescription: 'Bring more choice to your customers. Shop socks by the dozen, tell us what you need, and ship wherever your business takes you.',
@@ -42,8 +50,8 @@ export const en = {
   splitOpen: 'View split-toe socks', splitAlt: 'Concept illustration of socks with a separate big-toe compartment', splitTag: 'Split-toe style', splitName: 'Split-toe socks', splitSubtitle: 'A separate space for the big toe', requestPrice: 'Request price',
   noteEyebrow: 'LET’S FIND YOUR FIT', noteTitle: 'Your needs. Our starting point.', noteDescription: 'Have a style, size or quantity in mind? Tell us what you are looking for and we’ll check the available options.', discuss: 'Tell us what you need',
   catalogNote: 'Images are concept illustrations. Actual styles, materials, sizes, colours and availability are confirmed when you enquire.',
-  aboutArt: 'Good things start small.', aboutEyebrow: 'A LITTLE ABOUT US', aboutTitle: 'Rooted in Penjaringan.<br>Ready for your next step.',
-  aboutDescription: 'Feelsoft is here for your wholesale sock needs. Based in Penjaringan, North Jakarta, we make it easy to explore products, compare prices by the dozen and discuss your order directly.',
+  aboutArt: 'Good things start small.', aboutEyebrow: 'A LITTLE ABOUT US', aboutTitle: 'Socks for<br>your business.',
+  aboutDescription: 'Feelsoft is here for your wholesale sock needs. Explore our products, compare prices by the dozen and discuss your order directly with our team.',
   aboutDescription2: 'Whether you are stocking your business or buying in volume, let’s start with the right choice for you.', aboutLink: 'See how ordering works',
   pricesEyebrow: 'CLEAR PRICES. EASIER PLANNING.', pricesTitle: 'Priced by the dozen.<br>Simple as that.', pricesDescription: 'Plan what you need, then confirm product details and your final order with the Feelsoft team.', download: 'Download price list',
   tableCaption: 'Feelsoft prices per dozen', tableProduct: 'Collection', tableUnit: 'Unit', tablePrice: 'Price', tableAction: 'Order', oneDozen: '1 dozen', estimateLabel: 'Estimate', order: 'Enquire', ask: 'Ask us',
@@ -53,12 +61,12 @@ export const en = {
   step1Title: 'Find your collection', step1Body: 'Choose the style you need and decide how many dozen you are looking for.',
   step2Title: 'Talk through the details', step2Body: 'Reach us on WhatsApp to confirm sizes, colours, availability and your final price.',
   step3Title: 'Arrange delivery', step3Body: 'Confirm your order and delivery address, anywhere in Indonesia or around the world.',
-  shippingEyebrow: 'NEAR OR FAR', shippingTitle: 'From Jakarta.<br>To wherever you are.', shippingBody: 'We ship across Indonesia and worldwide. Share your destination for shipping costs and an estimated delivery time.', shippingCta: 'Ask about shipping',
+  shippingEyebrow: 'NEAR OR FAR', shippingTitle: 'Across Indonesia.<br>Around the world.', shippingBody: 'We ship across Indonesia and worldwide. Share your destination for shipping costs and an estimated delivery time.', shippingCta: 'Ask about shipping',
   faqEyebrow: 'BEFORE YOUR FIRST STEP', faqTitle: 'A few things<br>you might wonder.', faqCta: 'Talk to the Feelsoft team',
   faq1q: 'Are all prices per dozen?', faq1a: 'Yes. Every price and order quantity on this website is expressed in dozens. One dozen contains 12 pairs of socks.',
   faq2q: 'What is the minimum order?', faq2a: 'Minimum quantities depend on the style and availability. Share your preferred product and quantity with us so we can confirm the details.',
   faq3q: 'Do you ship internationally?', faq3a: 'Yes. Feelsoft ships across Indonesia and internationally. Shipping costs, estimated delivery times and destination requirements will be confirmed with your order.',
-  faq4q: 'How do I check the actual product?', faq4a: 'Ask for actual product photos, sizes, colours, materials and availability on WhatsApp before confirming your order. Images on this prototype are concept illustrations.',
+  faq4q: 'How do I check the actual product?', faq4a: 'Ask for actual product photos, sizes, colours, materials and availability on WhatsApp before confirming your order. The split-toe collection uses supplied product photos; other collections still use concept illustrations.',
   closingEyebrow: 'YOUR NEXT STEP, WITH FEELSOFT', closingTitle: 'Your choice of socks.<br>Our first conversation.', closingCta: 'Let’s start talking',
   footerTagline: 'For every step.<br>For every possibility.', footerExplore: 'EXPLORE', howNav: 'How to order', footerFind: 'FIND US', address: 'Penjaringan, North Jakarta<br>Indonesia', mapLink: 'View the area', footerTalk: 'LET’S TALK', footerShipping: 'Indonesia & worldwide', footerUnit: 'All prices are per dozen.', prototypeNotes: 'References & prototype notes',
   orderEyebrow: 'ONE STEP CLOSER', orderTitle: 'Let’s talk about your order.', closeLabel: 'Close', quantityLabel: 'Quantity (dozen)', nameLabel: 'Name / business (optional)', namePlaceholder: 'Your name', destinationLabel: 'Destination city & country', destinationPlaceholder: 'e.g. Singapore, Singapore', notesLabel: 'Anything else? (optional)', notesPlaceholder: 'Sizes, colours or your questions',
@@ -66,6 +74,6 @@ export const en = {
 };
 
 export const messages = {
-  id: { invalidQuantity: 'Masukkan jumlah bulat antara 1–100.000 lusin.', downloadReady: 'Daftar harga berhasil diunduh.', title: 'Feelsoft — Kaus kaki untuk setiap langkah', description: 'Kaus kaki grosir Feelsoft dari Penjaringan, Jakarta Utara. Lihat koleksi dan harga per lusin. Pengiriman seluruh Indonesia dan internasional.' },
-  en: { invalidQuantity: 'Enter a whole number between 1 and 100,000 dozen.', downloadReady: 'Price list downloaded.', title: 'Feelsoft — Socks for every step', description: 'Wholesale socks from Feelsoft in Penjaringan, North Jakarta. Browse our collection and prices per dozen. Shipping across Indonesia and worldwide.' }
+  id: { invalidQuantity: 'Masukkan jumlah bulat antara 1–100.000 lusin.', downloadReady: 'Daftar harga berhasil diunduh.', title: 'Feelsoft — Kaus kaki untuk setiap langkah', description: 'Kaus kaki grosir Feelsoft langsung dari produsen. Lihat koleksi dan harga per lusin. Pengiriman seluruh Indonesia dan internasional.' },
+  en: { invalidQuantity: 'Enter a whole number between 1 and 100,000 dozen.', downloadReady: 'Price list downloaded.', title: 'Feelsoft — Socks for every step', description: 'Wholesale socks from Feelsoft, direct from the manufacturer. Browse our collection and prices per dozen. Shipping across Indonesia and worldwide.' }
 };

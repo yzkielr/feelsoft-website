@@ -2,14 +2,18 @@
 
 Static bilingual wholesale catalogue. Run `npm start` and open `http://127.0.0.1:4177`. Run `npm test` for business and DOM integration checks. Runtime has no external JavaScript dependencies; images and fonts are served locally.
 
+Jempol product photos are the eight user-supplied `dist/assets/jempol-*.jpg` files. `splitPhotos` and `splitPatterns` in `dist/core.js` map the files to variants and numbered pattern choices. Photos update with the selection; selected pattern numbers are retained in the WhatsApp draft. Keep the filenames to replace a photo, then refresh the browser. Run `npm run sync:catalog` after changing mappings or adding pattern choices. The supplied files contain PNG data despite their `.jpg` names; the local server detects this and serves the correct image content type.
+
 ## Edit content
+
+School socks have their own `dist/sekolah.html` detail page and custom pricing (`null` in `core.js`), based on specifications and order quantity. Prices display as "Harga custom" / "Custom pricing" in the catalogue, estimator, CSV and WhatsApp draft, with a request-a-quote action. No fixed school prices, sizes or colours have been confirmed. The category uses `dist/assets/school-placeholder.svg` as a temporary illustration; replace the school image in `catalog.js` and `core.js` when its product photo is available, then run `npm run sync:catalog`.
 
 - `dist/index.html`: Indonesian content and page structure.
 - `dist/content.js`: English content and runtime messages.
 - `dist/core.js`: WhatsApp, products, IDR prices, conversion rate and order logic. Never substitute `0` for an unknown price; use `null`.
 - `dist/catalog.js`: collection metadata, colour labels and indicative swatches.
 - `dist/product.js` and `dist/catalog.css`: product detail interactions and responsive catalogue layouts.
-- `scripts/sync-mk-catalog.mjs`: run `npm run sync:catalog` after catalogue changes; generates compact home cards, five detail pages, a separate price list and order options.
+- `scripts/sync-mk-catalog.mjs`: run `npm run sync:catalog` after catalogue changes; generates compact home cards, six detail pages, a separate price list and order options.
 - `templates/pricelist-section.html`: source for the complete price table and estimator.
 - `dist/styles.css`: responsive styling.
 - `dist/references.html`: five researched reference websites and pending business data.
