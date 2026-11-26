@@ -2,6 +2,10 @@
 
 Static bilingual wholesale catalogue. Run `npm start` and open `http://127.0.0.1:4177`. Run `npm test` for business and DOM integration checks. Runtime has no external JavaScript dependencies; images and fonts are served locally.
 
+Local project folder: `C:\1\Bekerja\Wearology\feelsoft-site`. Run commands from this folder. Deployment archives are kept separately in `C:\1\Bekerja\Wearology\feelsoft-uploads`.
+
+The main landing-page image is `dist/assets/hero.webp`. Replace this file to change the hero, then refresh locally or republish the public site. The current supplied image is square (1254 × 1254) and contains PNG data; the local server detects its content type despite the `.webp` filename.
+
 Jempol product photos are the eight user-supplied `dist/assets/jempol-*.jpg` files. `splitPhotos` and `splitPatterns` in `dist/core.js` map the files to variants and numbered pattern choices. Photos update with the selection; selected pattern numbers are retained in the WhatsApp draft. Keep the filenames to replace a photo, then refresh the browser. Run `npm run sync:catalog` after changing mappings or adding pattern choices. The supplied files contain PNG data despite their `.jpg` names; the local server detects this and serves the correct image content type.
 
 MK Casual and MK Mesh use six `dist/assets/mk-casual-*.jpg` and four `dist/assets/mk-mesh-*.jpg` photos. Each product in `dist/core.js` has an `image` path. The detail photo follows colour or mix selection, including links that preselect a colour. Homepage cards use Casual Black and Mesh Navy. Keep these filenames when replacing photos; refresh the local page or republish for the public site.

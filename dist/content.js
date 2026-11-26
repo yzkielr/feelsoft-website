@@ -43,7 +43,7 @@ export const en = {
   heroEyebrow: 'WHOLESALE SOCKS, BY FEELSOFT', heroLine1: 'Comfort for every step.', heroLine2: 'Direct from the manufacturer.',
   heroDescription: 'Bring more choice to your customers. Shop socks by the dozen, tell us what you need, and ship wherever your business takes you.',
   explore: 'Explore the collection', seePrices: 'View price list', dozenTitle: 'One dozen. More possibilities.', dozenSub: 'All prices & orders are by the dozen.',
-  heroAlt: 'Concept illustration of knitted socks in green, cream and pastel colours', conceptImage: 'Concept visual · not actual product photography',
+  heroAlt: 'Grey and navy socks with small patterns, arranged on green display platforms', conceptImage: 'Concept visual · not actual product photography',
   kidsCollection: 'The kids’ collection', perDozen: '/ dozen', benefitDozen: 'Clear pricing by the dozen', benefitContact: 'Talk directly on WhatsApp', benefitShipping: 'Worldwide shipping',
   collectionEyebrow: 'FIND YOUR NEXT PICK', collectionTitle: 'Little essentials. Big possibilities.',
   collectionDescription: 'Explore MK Casual, Mesh, Mini, kids’ and split-toe socks. Find the right choices for your customers.', filterLabel: 'Filter collection', filterAll: 'All collections', filterKids: 'Kids', filterSplit: 'Split-toe', unitLabel: 'PRICES PER DOZEN',

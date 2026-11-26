@@ -13,7 +13,7 @@ createServer(async (req, res) => {
     if (!(await stat(file)).isFile()) { res.writeHead(404).end(); return; }
     const bytes=await readFile(file);
     const extension=path.extname(file).toLowerCase();
-    const type=['.jpg','.jpeg','.png'].includes(extension) && bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])) ? 'image/png' : types[extension] || 'application/octet-stream';
+    const type=['.jpg','.jpeg','.png','.webp'].includes(extension) && bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])) ? 'image/png' : types[extension] || 'application/octet-stream';
     res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
     res.end(bytes);
   } catch { res.writeHead(404).end('Not found'); }
