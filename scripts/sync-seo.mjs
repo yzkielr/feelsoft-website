@@ -13,18 +13,18 @@ const pages = [
   },
   {
     file: 'casual.html', name: 'MK Casual',
-    id: ['Kaos Kaki MK Casual Grosir per Lusin | Feelsoft', 'MK Casual tersedia dalam 6 pilihan warna dan mix dengan harga Rp25.500 per lusin. Lihat foto, pilih warna, dan pesan grosir langsung melalui WhatsApp Feelsoft.'],
-    en: ['MK Casual Wholesale Socks by the Dozen | Feelsoft', 'Explore MK Casual socks in six colour and mix options. View product photos and indicative USD prices per dozen, then request a wholesale quote from Feelsoft.'],
+    id: ['Kaos Kaki MK Casual Bergambar Grosir | Feelsoft', 'MK Casual, kaos kaki bergambar dalam 6 pilihan warna dan mix. Harga Rp25.500 per lusin. Lihat foto produk dan pesan grosir melalui WhatsApp Feelsoft.'],
+    en: ['MK Casual Socks with Designs | Wholesale Feelsoft', 'Explore MK Casual socks featuring designs in six colour and mix options. View product photos and indicative USD prices per dozen, then request a wholesale quote.'],
   },
   {
     file: 'mesh.html', name: 'MK Mesh',
-    id: ['Kaos Kaki MK Mesh Grosir per Lusin | Feelsoft', 'Pilih kaos kaki MK Mesh warna navy, hitam, abu muda, atau putih. Harga mulai Rp26.000 per lusin. Lihat foto warna dan hubungi Feelsoft untuk pesanan grosir.'],
-    en: ['MK Mesh Wholesale Socks by the Dozen | Feelsoft', 'Shop MK Mesh socks in navy, black, light grey and white. Explore colour photos and indicative USD prices per dozen. Contact Feelsoft for wholesale orders.'],
+    id: ['Kaos Kaki MK Mesh Polos Grosir per Lusin | Feelsoft', 'MK Mesh, kaos kaki polos pilihan navy, hitam, abu muda, dan putih. Harga mulai Rp26.000 per lusin. Lihat foto dan hubungi Feelsoft untuk pesanan grosir.'],
+    en: ['MK Mesh Plain Wholesale Socks by the Dozen | Feelsoft', 'Shop plain MK Mesh socks in navy, black, light grey and white. View colour photos and indicative USD prices per dozen. Contact Feelsoft for wholesale orders.'],
   },
   {
     file: 'mini.html', name: 'MK Mini',
-    id: ['Kaos Kaki MK Mini Grosir per Lusin | Feelsoft', 'Kaos kaki MK Mini pilihan putih, hitam, navy, dan abu muda, mulai Rp26.000 per lusin. Pilih warna, lihat foto produk, dan konsultasikan pesanan dengan Feelsoft.'],
-    en: ['MK Mini Wholesale Socks by the Dozen | Feelsoft', 'Discover MK Mini socks in white, black, navy and light grey. View photos and indicative USD prices per dozen. Discuss your wholesale order with Feelsoft.'],
+    id: ['Kaos Kaki MK Mini Polos Pendek Grosir | Feelsoft', 'MK Mini, kaos kaki polos dengan potongan lebih pendek dari MK Mesh. Pilihan putih, hitam, navy, dan abu muda. Harga mulai Rp26.000 per lusin di Feelsoft.'],
+    en: ['MK Mini Short Plain Wholesale Socks | Feelsoft', 'Discover plain MK Mini socks with a shorter cut than MK Mesh, in four colours. View photos and indicative USD prices per dozen. Contact Feelsoft for a quote.'],
   },
   {
     file: 'jempol.html', name: 'Kaus kaki jempol',

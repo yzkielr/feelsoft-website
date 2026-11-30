@@ -29,7 +29,7 @@ export const en = {
   detailSole: 'Sole style (Telapak)', detailPlain: 'Plain cream / black', detailPattern: 'Patterned',
   algoEyebrow: 'MORE CHOICE, BY THE DOZEN', algoTitle: 'Meet the MK collections.',
   algoDescription: 'Explore MK Casual, MK Mesh and MK Mini. Select a product to discuss your order.',
-  casualSummary: 'Six choices, one price per dozen.', meshSummary: 'Four colour options to choose from.', miniSummary: 'Four colour options to choose from.',
+  casualSummary: 'Socks with designs, in six colour and mix options.', meshSummary: 'Plain socks in four colours.', miniSummary: 'Plain socks with a shorter cut than MK Mesh.',
   algoPhotoNote: 'Ask us for actual product photos, materials, sizes and availability.',
   algoPriceTitle: 'MK collection price list', algoPriceDescription: 'All 14 options, with prices per dozen.',
   fromPrice: 'From', variantLabel: 'Variant', sizeLabel: 'Size', lengthLabel: 'Length',
