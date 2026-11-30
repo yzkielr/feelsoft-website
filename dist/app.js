@@ -10,6 +10,7 @@ for (const [attribute, property] of [['data-alt', 'alt'], ['data-label', 'aria-l
   for (const el of $$(`[${attribute}]`)) id[el.getAttribute(attribute)] = el.getAttribute(property);
 }
 const translations = { id, en };
+const pageCopy = $$('[data-copy-en]').map(el => ({ el, id: el.innerHTML, en: el.dataset.copyEn }));
 const pageMetadata = {
   id: { title: document.title, description: $('meta[name="description"]').content },
   en: { title: $('title').dataset.titleEn || messages.en.title, description: $('meta[name="description"]').dataset.descriptionEn || messages.en.description }
@@ -29,6 +30,7 @@ function setLanguage(value) {
   for (const el of $$('meta[property="og:description"],meta[name="twitter:description"]')) el.content = pageMetadata[lang].description;
   if ($('meta[property="og:locale"]')) $('meta[property="og:locale"]').content = lang === 'en' ? 'en_US' : 'id_ID';
   for (const el of $$('[data-i18n]')) el.innerHTML = translations[lang][el.dataset.i18n] ?? id[el.dataset.i18n];
+  for (const item of pageCopy) item.el.innerHTML = item[lang];
   for (const el of $$('[data-product-name]')) el.textContent = products.find(p => p.id === el.dataset.productName).name[lang];
   for (const [attribute, property] of [['data-alt', 'alt'], ['data-label', 'aria-label'], ['data-placeholder', 'placeholder']]) {
     for (const el of $$(`[${attribute}]`)) el.setAttribute(property, translations[lang][el.getAttribute(attribute)] ?? id[el.getAttribute(attribute)]);

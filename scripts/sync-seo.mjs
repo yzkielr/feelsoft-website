@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { informationPages, updateInformationLinks } from './sync-information.mjs';
 
 const origin = 'https://feelsoftmanufacturing.com';
 const dist = new URL('../dist/', import.meta.url);
@@ -45,6 +46,7 @@ const pages = [
     id: ['Daftar Harga Kaos Kaki Grosir per Lusin | Feelsoft', 'Lihat daftar harga grosir Feelsoft: MK Casual, Mesh, Mini, jempol, dan anak. Semua harga per lusin. Kaus kaki sekolah custom tersedia melalui permintaan penawaran.'],
     en: ['Wholesale Socks Price List per Dozen | Feelsoft', 'Browse Feelsoft wholesale prices for MK Casual, Mesh, Mini, split-toe and kids socks. Indicative USD prices per dozen; custom school socks are quoted on request.'],
   },
+  ...informationPages,
 ];
 
 export function syncSeo() {
@@ -52,6 +54,7 @@ export function syncSeo() {
   for (const page of pages) {
     const dom = new JSDOM(readFileSync(new URL(page.file, dist), 'utf8'));
     const doc = dom.window.document;
+    updateInformationLinks(doc, page.file);
     const url = origin + (page.file === 'index.html' ? '/' : '/' + page.file);
     urls.push(url);
     const [title, description] = page.id;
@@ -83,11 +86,12 @@ export function syncSeo() {
     meta('name', 'twitter:image', image);
     // Only the homepage needs the owner's verification tag; keep it across catalogue updates.
     if (page.file !== 'index.html') for (const el of doc.querySelectorAll('meta[name="google-site-verification"]')) el.remove();
-    const graph = [{ '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description, inLanguage: 'id-ID', isPartOf: { '@id': origin + '/#website' } }];
+    const graph = [{ '@type': page.type || 'WebPage', '@id': url + '#webpage', url, name: title, description, inLanguage: 'id-ID', isPartOf: { '@id': origin + '/#website' } }];
+    if (page.type === 'AboutPage' || page.type === 'ContactPage') graph[0].mainEntity = { '@id': origin + '/#organization' };
     if (page.file === 'index.html') {
       graph.push(
         { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: 'Feelsoft', inLanguage: ['id-ID', 'en'], publisher: { '@id': origin + '/#organization' } },
-        { '@type': 'Organization', '@id': origin + '/#organization', name: 'Feelsoft', url: origin + '/', logo: origin + '/assets/feelsoft-logo.png', telephone: '+62-821-7000-2960', contactPoint: { '@type': 'ContactPoint', telephone: '+62-821-7000-2960', contactType: 'sales', url: 'https://wa.me/6282170002960', availableLanguage: ['Indonesian', 'English'] } },
+        { '@type': 'Organization', '@id': origin + '/#organization', name: 'Feelsoft', url: origin + '/', logo: origin + '/assets/feelsoft-logo.png', description: 'Produsen kaus kaki grosir per lusin. Koleksi MK Casual, MK Mesh, MK Mini, jempol, anak, dan sekolah custom.', address: { '@type': 'PostalAddress', addressLocality: 'Penjaringan, Jakarta Utara', addressRegion: 'DKI Jakarta', addressCountry: 'ID' }, telephone: '+62-821-7000-2960', contactPoint: { '@type': 'ContactPoint', telephone: '+62-821-7000-2960', contactType: 'sales', url: 'https://wa.me/6282170002960', availableLanguage: ['Indonesian', 'English'] } },
       );
     } else {
       graph[0].breadcrumb = { '@id': url + '#breadcrumb' };

@@ -3,6 +3,7 @@ import { JSDOM } from 'jsdom';
 import { products, sizes, splitVariants, splitPatterns, money, minimumPrice, unitPrice } from '../dist/core.js';
 import { families, familyProducts, colourName, swatchFor } from '../dist/catalog.js';
 import { syncSeo } from './sync-seo.mjs';
+import { syncInformation } from './sync-information.mjs';
 
 const root = new URL('../', import.meta.url);
 const homePath = new URL('dist/index.html', root);
@@ -97,4 +98,5 @@ for(const family of families) {
   writeFileSync(new URL('dist/'+family.file,root),dom.serialize());
 }
 console.log(`Generated a compact homepage, ${families.length} product-detail pages and a separate complete price list.`);
+syncInformation();
 syncSeo();

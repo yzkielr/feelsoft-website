@@ -53,7 +53,7 @@ export const en = {
   catalogNote: 'Images are concept illustrations. Actual styles, materials, sizes, colours and availability are confirmed when you enquire.',
   aboutArt: 'Good things start small.', aboutEyebrow: 'A LITTLE ABOUT US', aboutTitle: 'Socks for<br>your business.',
   aboutDescription: 'Feelsoft is here for your wholesale sock needs. Explore our products, compare prices by the dozen and discuss your order directly with our team.',
-  aboutDescription2: 'Whether you are stocking your business or buying in volume, let’s start with the right choice for you.', aboutLink: 'See how ordering works',
+  aboutDescription2: 'Whether you are stocking your business or buying in volume, let’s start with the right choice for you.', aboutLink: 'Get to know Feelsoft',
   pricesEyebrow: 'CLEAR PRICES. EASIER PLANNING.', pricesTitle: 'Priced by the dozen.<br>Simple as that.', pricesDescription: 'Plan what you need, then confirm product details and your final order with the Feelsoft team.', download: 'Download price list',
   tableCaption: 'Feelsoft prices per dozen', tableProduct: 'Collection', tableUnit: 'Unit', tablePrice: 'Price', tableAction: 'Order', oneDozen: '1 dozen', estimateLabel: 'Estimate', order: 'Enquire', ask: 'Ask us',
   priceNote: 'All prices are per dozen. Shipping charges and order terms are confirmed before payment.', estimatorEyebrow: 'PLAN YOUR ORDER', estimatorTitle: 'How many dozen for you?',

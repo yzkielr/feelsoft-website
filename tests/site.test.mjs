@@ -8,7 +8,8 @@ import { en, messages } from '../dist/content.js';
 
 const read = name => readFileSync(new URL('../dist/' + name, import.meta.url), 'utf8');
 const compile = name => read(name).replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '');
-const pages = ['index.html','pricelist.html',...catalog.families.map(f=>f.file)];
+const informationFiles = ['about.html','panduan-kaus-kaki.html','pemesanan-pengiriman.html','faq.html','kontak.html'];
+const pages = ['index.html','pricelist.html',...catalog.families.map(f=>f.file),...informationFiles];
 const mkPrices = [
   ['casual-mix-brown','MK Casual Mix Cokelat',25500],['casual-mix','MK Casual Mix',25500],
   ['casual-black','MK Casual Hitam',25500],['casual-navy','MK Casual Navy',25500],
@@ -75,6 +76,35 @@ test('robots advertises a valid sitemap containing exactly the public canonical 
   assert.deepEqual(urls.sort(),pages.map(page=>'https://feelsoftmanufacturing.com/'+(page==='index.html'?'':page)).sort());
   assert.equal(new Set(urls).size,pages.length);
   sitemap.window.close();
+});
+
+test('information pages expose useful static content, bilingual copy, working navigation and WhatsApp contact',()=>{
+  for(const page of informationFiles){
+    const {dom,d}=setup(page);
+    try{
+      assert.ok(d.querySelector('main').textContent.trim().split(/\s+/).length>100,page);
+      const original=d.querySelector('h1').textContent;
+      assert.ok(d.querySelectorAll('main h2').length>=1);
+      assert.ok(d.querySelectorAll('main [data-copy-en]').length>8);
+      for(const item of informationFiles) assert.ok(d.querySelector(`a[href*="${item}"]`),page+' missing '+item);
+      for(const a of d.querySelectorAll('a.button[href^="https://wa.me/"]'))assert.ok(a.classList.contains('button-whatsapp'));
+      d.querySelector('[data-lang="en"]').click();
+      assert.notEqual(d.querySelector('h1').textContent,original);
+      for(const el of d.querySelectorAll('[data-copy-en]')){
+        const expected=d.createElement('div');expected.innerHTML=el.dataset.copyEn;
+        assert.equal(el.textContent,expected.textContent,page+' translation');
+      }
+      for(const a of d.querySelectorAll('a[data-local-link]')) assert.equal(new URL(a.href).searchParams.get('lang'),'en');
+      for(const p of d.querySelectorAll('main [data-price]'))assert.match(p.textContent,/USD|quote/i);
+      d.querySelector('[data-lang="id"]').click();assert.equal(d.querySelector('h1').textContent,original);
+    }finally{dom.window.close();}
+  }
+  const {dom,d}=setup();try{
+    assert.equal(d.querySelector('meta[name="google-site-verification"]').content,'qRsp14r90urJatPhZTWNDOE3LNBJKcpY3YcvNiwiMwI');
+    assert.equal(d.querySelectorAll('meta[name="google-site-verification"]').length,1);
+    assert.ok(d.querySelector('.desktop-nav a[href*="about.html"]'));
+    assert.equal(d.querySelectorAll('footer a[href*="references.html"]').length,0);
+  }finally{dom.window.close();}
 });
 
 test('all supplied prices and lengths stay exact, with every transaction in dozens',()=>{
