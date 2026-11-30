@@ -20,8 +20,6 @@ function updateDetail() {
   const selectedName = family.id === 'split' ? `${variant.name[language]} · ${size.id} (${size.length})` : product.name[language];
   const pattern = splitPatterns.find(p => p.id === selectedPattern);
   dq('#detail-title').textContent=family.title[language];
-  document.title=family.title[language]+' | Feelsoft';
-  dq('meta[name="description"]').content=family.summary[language];
   dq('#detail-description').textContent=family.summary[language];
   const price=unitPrice(selectedId,selectedVariant,selectedSize);
   dq('#detail-price').textContent=(language==='en' && price!==null?'≈ ':'')+money(price,language);

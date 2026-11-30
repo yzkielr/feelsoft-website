@@ -32,6 +32,51 @@ function setup(page='index.html', lang='id', query='') {
   return {dom,d,opened,event:(selector,value,type='input')=>{d.querySelector(selector).value=value;d.querySelector(selector).dispatchEvent(new dom.window.Event(type));}};
 }
 
+test('all public pages are indexable with unique metadata and stable production canonicals in both languages',()=>{
+  const titles=new Set(), descriptions=new Set();
+  for(const page of pages){
+    const {dom,d}=setup(page,'id','&product=mesh-white');
+    try{
+      const canonical='https://feelsoftmanufacturing.com/'+(page==='index.html'?'':page);
+      assert.equal(d.querySelectorAll('link[rel="canonical"]').length,1);
+      assert.equal(d.querySelector('link[rel="canonical"]').href,canonical);
+      assert.doesNotMatch(d.querySelector('meta[name="robots"]').content,/noindex|nofollow/);
+      const originalTitle=d.title, originalDescription=d.querySelector('meta[name="description"]').content;
+      assert.ok(originalTitle.includes('Feelsoft'));
+      assert.ok(originalDescription.length>80);
+      titles.add(originalTitle); descriptions.add(originalDescription);
+      assert.equal(d.querySelector('meta[property="og:url"]').content,canonical);
+      assert.ok(d.querySelector('meta[property="og:image"]').content.startsWith('https://feelsoftmanufacturing.com/'));
+      const schema=JSON.parse(d.querySelector('#feelsoft-structured-data').textContent);
+      assert.equal(schema['@graph'][0].url,canonical);
+      assert.equal(d.querySelectorAll('#feelsoft-structured-data').length,1);
+      d.querySelector('[data-lang="en"]').click();
+      assert.notEqual(d.title,originalTitle);
+      assert.notEqual(d.querySelector('meta[name="description"]').content,originalDescription);
+      assert.equal(d.querySelector('link[rel="canonical"]').href,canonical);
+      assert.equal(d.querySelector('meta[property="og:title"]').content,d.title);
+      d.querySelector('[data-lang="id"]').click();
+      assert.equal(d.title,originalTitle);
+      assert.equal(d.querySelector('meta[name="description"]').content,originalDescription);
+    }finally{dom.window.close();}
+  }
+  assert.equal(titles.size,pages.length);assert.equal(descriptions.size,pages.length);
+  const internal=new JSDOM(read('references.html'));
+  assert.match(internal.window.document.querySelector('meta[name="robots"]').content,/noindex/);
+  internal.window.close();
+});
+
+test('robots advertises a valid sitemap containing exactly the public canonical pages',()=>{
+  const robots=read('robots.txt');
+  assert.match(robots,/User-agent: \*/);assert.doesNotMatch(robots,/Disallow:\s*\//);
+  assert.match(robots,/Sitemap: https:\/\/feelsoftmanufacturing\.com\/sitemap\.xml/);
+  const sitemap=new JSDOM(read('sitemap.xml'),{contentType:'application/xml'});
+  const urls=[...sitemap.window.document.querySelectorAll('loc')].map(el=>el.textContent);
+  assert.deepEqual(urls.sort(),pages.map(page=>'https://feelsoftmanufacturing.com/'+(page==='index.html'?'':page)).sort());
+  assert.equal(new Set(urls).size,pages.length);
+  sitemap.window.close();
+});
+
 test('all supplied prices and lengths stay exact, with every transaction in dozens',()=>{
   assert.equal(core.algoProducts.length,14);assert.equal(core.priceRows().filter(row=>row.priceIdr!==null).length,30);
   for(const [id,name,amount] of mkPrices){assert.equal(core.products.find(p=>p.id===id).name.id,name);assert.equal(core.unitPrice(id),amount);assert.equal(core.estimate(id,12),amount*12);}
