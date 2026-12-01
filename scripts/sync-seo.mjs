@@ -33,8 +33,8 @@ const pages = [
   },
   {
     file: 'anak.html', name: 'Kaus kaki anak',
-    id: ['Kaos Kaki Anak Grosir Rp26.000 per Lusin | Feelsoft', 'Lengkapi koleksi toko dengan kaos kaki anak Feelsoft Rp26.000 per lusin. Hubungi kami untuk foto aktual, pilihan ukuran, warna, stok, dan ongkos kirim.'],
-    en: ['Kids Wholesale Socks by the Dozen | Feelsoft', 'Explore Feelsoft kids socks sold by the dozen. Contact our team for actual product photos, available sizes, colours, stock and shipping for your order.'],
+    id: ['Kaos Kaki Anak Grosir Rp26.000 per Lusin | Feelsoft', 'Lihat foto kaos kaki anak Feelsoft dengan harga Rp26.000 per lusin. Hubungi tim kami untuk konfirmasi pilihan ukuran, warna, stok, dan ongkos kirim.'],
+    en: ['Kids Wholesale Socks by the Dozen | Feelsoft', 'Explore the Feelsoft kids socks collection photo and prices per dozen. Contact our team to confirm available sizes, colours, stock and shipping for your order.'],
   },
   {
     file: 'sekolah.html', name: 'Kaus kaki sekolah',

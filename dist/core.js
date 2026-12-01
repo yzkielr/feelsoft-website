@@ -23,7 +23,7 @@ export const algoProducts = Object.freeze([
 ]);
 
 export const products = Object.freeze([
-  { id: 'kids', category: 'kids', name: { id: 'Kaus kaki anak', en: 'Kids’ socks' }, priceIdr: 26000, image: 'assets/kids.webp' },
+  { id: 'kids', category: 'kids', name: { id: 'Kaus kaki anak', en: 'Kids’ socks' }, priceIdr: 26000, image: 'assets/kids.webp?v=e80baba5' },
   { id: 'split', category: 'split', name: { id: 'Kaus kaki jempol', en: 'Split-toe socks' }, priceIdr: null, image: 'assets/jempol-cream-polos.jpg' },
   { id: 'school', category: 'school', name: { id: 'Kaus kaki sekolah', en: 'School socks' }, priceIdr: null, image: 'assets/kaus-kaki-sekolah.jpg' },
   ...algoProducts
