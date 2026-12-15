@@ -48,7 +48,7 @@ export async function optimizeImages() {
       if (img.closest('.secondary-family-card')) sizes = '(max-width: 380px) 96px, (max-width: 640px) 116px, (max-width: 850px) 30vw, 420px';
       else if (img.closest('.table-product')) sizes = '52px';
       else if (img.closest('.pattern-options')) sizes = '(max-width: 640px) 22vw, 140px';
-      else if (img.closest('.family-card')) sizes = '(max-width: 640px) calc(100vw - 32px), (max-width: 850px) 45vw, 420px';
+      else if (img.closest('.family-card')) sizes = '(max-width: 640px) calc(100vw - 74px), (max-width: 1023px) 580px, 620px';
       else if (img.getAttribute('src').includes('feelsoft-logo')) sizes = img.classList.contains('about-logo') ? '280px' : '84px';
       img.setAttribute('srcset', item.variants.map(v => `${v.src} ${v.width}w`).join(', '));
       img.setAttribute('sizes', sizes);

@@ -63,3 +63,9 @@ General contact links and shipping inquiries open context-specific WhatsApp draf
 ## Presentation layer
 
 `dist/ui.css` contains the shared visual refinements for navigation, the homepage, product detail pages and information pages. `scripts/sync-presentation.mjs` adds the collection shortcuts, consistent photo cards and the mobile order summary; it runs during `npm run sync:catalog`. The mobile action uses the existing product order form and follows its selection, total, language and validation. Keep all WhatsApp buttons green and location information in the footer.
+
+## Homepage motion
+
+The homepage takes directional inspiration from https://www.itsoffbrand.com/: oversized typography, scroll-linked scenes and an editorial collection showcase. No reference-site artwork or code is reused. `scripts/sync-motion.mjs` adds the homepage scenes after the presentation generator; `dist/motion.js` and `dist/motion.css` provide the interaction. Desktop pointer devices use a pinned horizontal MK collection rail; smaller and touch screens use a native swipe row with direct category buttons. All six catalogue links, real photos, prices and product pages remain available in the static fallback.
+
+Lenis 1.3.30 is served locally from `dist/vendor/` with its MIT license. It is loaded only for desktop smooth scrolling. Operating-system reduced-motion preferences and the visible animation toggle disable the motion and restore the grid; the toggle preference is stored on the visitor's device. Keyboard navigation, language changes, deep links and order dialogs remain supported. Run `npm run sync:catalog` after source image or generated-page changes, then `npm test`. Browser rendering and the subjective scroll feel still require a real desktop/mobile review; the available environment cannot perform that visual check.

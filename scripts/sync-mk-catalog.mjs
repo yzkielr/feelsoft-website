@@ -8,6 +8,7 @@ import { syncContact } from './sync-contact.mjs';
 import { productInformation } from './product-information.mjs';
 import { optimizeImages } from './optimize-images.mjs';
 import { syncPresentation } from './sync-presentation.mjs';
+import { syncMotion } from './sync-motion.mjs';
 
 const root = new URL('../', import.meta.url);
 const homePath = new URL('dist/index.html', root);
@@ -108,4 +109,5 @@ console.log(`Generated a compact homepage, ${families.length} product-detail pag
 syncInformation();
 syncSeo();
 syncPresentation();
+syncMotion();
 await optimizeImages();
