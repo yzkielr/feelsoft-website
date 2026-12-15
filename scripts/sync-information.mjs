@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { families } from '../dist/catalog.js';
 import { minimumPrice, money } from '../dist/core.js';
+import { syncContact } from './sync-contact.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
@@ -99,6 +100,7 @@ export const informationPages = [
 ];
 
 export function updateInformationLinks(doc, file) {
+  syncContact(doc);
   for (const a of doc.querySelectorAll('a[data-i18n="navAbout"]')) { a.href='about.html'; a.dataset.localLink=''; }
   for (const nav of doc.querySelectorAll('.desktop-nav,#mobile-nav')) {
     if (!nav.querySelector('[data-info-nav]')) nav.insertAdjacentHTML('beforeend',link('panduan-kaus-kaki.html','Panduan','Guide','info-nav'));

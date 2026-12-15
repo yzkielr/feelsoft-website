@@ -133,3 +133,31 @@ export function orderMessage({ lang = 'id', productId = 'kids', quantity = 1, va
 export function whatsappUrl(order) {
   return `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(orderMessage(order))}`;
 }
+
+// Consultation links never preselect a product or quantity on the visitor's behalf.
+export function inquiryUrl({ lang = 'id', topic = 'general', productId, variantId = 'plain', size = 'S', patternId = '' } = {}) {
+  const language = lang === 'en' ? 'en' : 'id';
+  const copy = {
+    general: { id: 'Halo Feelsoft, saya ingin berkonsultasi tentang kaus kaki grosir.', en: 'Hello Feelsoft, I would like to discuss wholesale socks.' },
+    shipping: { id: 'Halo Feelsoft, saya ingin menanyakan pilihan pengiriman, ongkir, dan estimasi waktu ke tujuan saya.', en: 'Hello Feelsoft, I would like to ask about shipping options, costs and estimated delivery to my destination.' },
+    specifications: { id: 'Halo Feelsoft, saya ingin mengonfirmasi bahan, ukuran, stok, minimum pesanan, ketentuan campur warna, dan waktu persiapan untuk:', en: 'Hello Feelsoft, I would like to confirm materials, sizes, stock, minimum order, mixed-colour options and preparation time for:' }
+  };
+  const lines = [(copy[topic] || copy.general)[language]];
+  if (topic === 'specifications') {
+    const product = products.find(p => p.id === productId);
+    if (!product) throw new RangeError('Unknown product');
+    lines.push(product.name[language]);
+    if (productId === 'split') {
+      const variant = splitVariants.find(v => v.id === variantId);
+      const selectedSize = sizes.find(s => s.id === size);
+      if (!variant || !selectedSize) throw new RangeError('Select a valid variant and size');
+      lines.push(`${variant.name[language]} · ${size} (${selectedSize.length})`);
+      if (variantId === 'pattern' && patternId) {
+        const pattern = splitPatterns.find(p => p.id === patternId);
+        if (!pattern) throw new RangeError('Unknown pattern');
+        lines.push(pattern.name[language]);
+      }
+    }
+  }
+  return `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+}

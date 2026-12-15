@@ -1,4 +1,5 @@
-import { products, sizes, splitVariants, splitPhotos, splitPatterns, money, unitPrice, estimate, parseQuantity } from './core.js';
+import { products, sizes, splitVariants, splitPhotos, splitPatterns, money, unitPrice, estimate, parseQuantity, inquiryUrl } from './core.js';
+import { applyResponsiveImage } from './responsive-images.js';
 import { families, familyProducts, colourName } from './catalog.js';
 import { getLanguage, openOrder } from './app.js';
 
@@ -28,7 +29,7 @@ function updateDetail() {
     const patterned=selectedVariant==='pattern';
     const photo=dq('#detail-photo');
     const photoPath=patterned?pattern.image:splitPhotos[selectedVariant];
-    if(photo.getAttribute('src')!==photoPath) photo.setAttribute('src',photoPath);
+    applyResponsiveImage(photo,photoPath);
     photo.alt=(language==='en'?'Product photo: ':'Foto produk: ')+(patterned?pattern.name[language]:variant.name[language]);
     dq('#detail-patterns').hidden=!patterned;
     for(const button of dqa('[data-detail-pattern]')) {
@@ -39,12 +40,13 @@ function updateDetail() {
     if(patterned) dq('#detail-selected').textContent=`${variant.name[language]} · ${pattern.name[language]} · ${size.id} (${size.length})`;
   } else if(product.image && dq('#detail-photo')) {
     const photo=dq('#detail-photo');
-    if(photo.getAttribute('src')!==product.image) photo.setAttribute('src',product.image);
+    applyResponsiveImage(photo,product.image);
     photo.alt=(language==='en'?'Product photo: ':'Foto produk: ')+product.name[language];
   }
   dq('#spec-collection').textContent=family.title[language];
   if(dq('#spec-choice')) dq('#spec-choice').textContent=family.id==='split'?variant.name[language]:colourName(product,language);
   if(dq('#spec-size')) dq('#spec-size').textContent=`${size.id} · ${size.length}`;
+  dq('#detail-specs-contact').href=inquiryUrl({lang:language,topic:'specifications',productId:selectedId,variantId:selectedVariant,size:selectedSize,patternId:selectedVariant==='pattern'?selectedPattern:''});
   dq('#detail-exchange').hidden=language!=='en' || price===null;
   if(dq('#detail-pattern-note')) dq('#detail-pattern-note').hidden=selectedVariant!=='pattern';
   for(const button of dqa('[data-detail-product]')) {

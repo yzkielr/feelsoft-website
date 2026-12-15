@@ -1,4 +1,4 @@
-import { config, products, splitVariants, money, parseQuantity, estimate, whatsappUrl, unitPrice, minimumPrice, priceRows } from './core.js';
+import { config, products, splitVariants, money, parseQuantity, estimate, whatsappUrl, inquiryUrl, unitPrice, minimumPrice, priceRows } from './core.js';
 import { en, messages } from './content.js';
 
 const $ = selector => document.querySelector(selector);
@@ -36,6 +36,7 @@ function setLanguage(value) {
     for (const el of $$(`[${attribute}]`)) el.setAttribute(property, translations[lang][el.getAttribute(attribute)] ?? id[el.getAttribute(attribute)]);
   }
   for (const el of $$('[data-lang]')) el.setAttribute('aria-pressed', String(el.dataset.lang === lang));
+  for (const link of $$('a[data-contact]')) link.href = inquiryUrl({ lang, topic: link.dataset.contact });
   for (const el of $$('[data-price]')) {
     const amount = el.dataset.variant ? unitPrice(el.dataset.price, el.dataset.variant, el.dataset.size) : minimumPrice(el.dataset.price);
     el.textContent = (lang === 'en' && amount !== null ? '≈ ' : '') + money(amount, lang);

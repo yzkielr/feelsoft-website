@@ -25,3 +25,5 @@ body[data-family=school] .detail-total output{font-size:1.125rem;letter-spacing:
 .family-art-photo{background:#fff}
 body .detail-image.detail-image-product{aspect-ratio:1;background:#fff;border:1px solid var(--line)}
 .detail-image-product>img{object-fit:contain}
+
+.product-confirmation{margin:24px 0;padding:24px;background:#f3f7fb;border:1px solid var(--line);border-radius:18px}.product-confirmation h2{font-size:1.25rem;letter-spacing:-.02em;margin:0 0 8px}.product-confirmation>p{margin:0 0 20px;color:var(--muted);font-size:.9375rem;line-height:1.65}.product-confirmation dl{margin:0 0 22px;display:grid;gap:18px}.product-confirmation dt{font-size:.9375rem;font-weight:650;margin-bottom:4px}.product-confirmation dd{margin:0;font-size:.9375rem;line-height:1.65;color:var(--muted)}.product-confirmation .button{white-space:normal;text-align:center}.detail-info .field-note{line-height:1.6}@media(max-width:520px){.product-confirmation{padding:20px}.product-confirmation .button{width:100%}}

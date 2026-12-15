@@ -5,6 +5,8 @@ import { JSDOM } from 'jsdom';
 import * as core from '../dist/core.js';
 import * as catalog from '../dist/catalog.js';
 import { en, messages } from '../dist/content.js';
+import { applyResponsiveImage } from '../dist/responsive-images.js';
+import { imageManifest } from '../dist/image-manifest.js';
 
 const read = name => readFileSync(new URL('../dist/' + name, import.meta.url), 'utf8');
 const compile = name => read(name).replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '');
@@ -23,7 +25,7 @@ const skmPrices = [['plain','S',41000],['plain','M',42000],['plain','L',44000],[
 
 function setup(page='index.html', lang='id', query='') {
   const dom=new JSDOM(read(page),{url:`https://feelsoft.example/${page}?lang=${lang}${query}`,runScripts:'outside-only'});
-  Object.assign(dom.window,core,catalog,{en,messages});
+  Object.assign(dom.window,core,catalog,{en,messages,applyResponsiveImage});
   dom.window.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
   dom.window.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new dom.window.Event('close'));};
   const opened=[];dom.window.open=(...args)=>opened.push(args);
@@ -32,6 +34,94 @@ function setup(page='index.html', lang='id', query='') {
   const d=dom.window.document;
   return {dom,d,opened,event:(selector,value,type='input')=>{d.querySelector(selector).value=value;d.querySelector(selector).dispatchEvent(new dom.window.Event(type));}};
 }
+
+test('general and shipping contact links never create a kids order and work without JavaScript',()=>{
+  for(const page of pages){
+    const staticDom=new JSDOM(read(page));
+    const link=staticDom.window.document.querySelector('.nav-contact');
+    assert.equal(link.tagName,'A');
+    assert.equal(link.hasAttribute('data-order'),false);
+    assert.match(new URL(link.href).searchParams.get('text'),/berkonsultasi/);
+    staticDom.window.close();
+    const {dom,d}=setup(page);
+    try{
+      for(const language of ['id','en']){
+        d.querySelector(`[data-lang="${language}"]`).click();
+        for(const a of d.querySelectorAll('a[data-contact]')){
+          const url=new URL(a.href), message=url.searchParams.get('text');
+          assert.equal(url.hostname,'wa.me');assert.equal(url.pathname,'/6282170002960');
+          assert.doesNotMatch(message,/anak|kids|Jumlah:|Quantity:|1 lusin|1 dozen/i);
+          assert.match(message,language==='en'?/Hello Feelsoft/:/Halo Feelsoft/);
+          if(a.dataset.contact==='shipping')assert.match(message,language==='en'?/shipping options/:/pilihan pengiriman/);
+        }
+        assert.equal(d.querySelector('#order-dialog').open,false);
+      }
+    }finally{dom.window.close();}
+  }
+});
+
+test('specification inquiries retain the chosen colour and pattern without inventing an order quantity',()=>{
+  for(const [page,selector,expected] of [['mesh.html','[data-detail-product="mesh-white"]','MK Mesh Putih'],['jempol.html','[data-detail-variant="pattern"]','Motif 03']]){
+    const {dom,d}=setup(page);
+    try{
+      d.querySelector(selector).click();
+      if(page==='jempol.html'){d.querySelector('[data-detail-pattern="03"]').click();d.querySelector('[data-detail-size="L"]').click();}
+      let message=new URL(d.querySelector('#detail-specs-contact').href).searchParams.get('text');
+      assert.ok(message.includes(expected));assert.match(message,/bahan, ukuran, stok, minimum pesanan/);
+      assert.doesNotMatch(message,/Jumlah:|Subtotal|1 lusin/);
+      if(page==='jempol.html')assert.match(message,/L \(40 cm\)/);
+      d.querySelector('[data-lang="en"]').click();
+      message=new URL(d.querySelector('#detail-specs-contact').href).searchParams.get('text');
+      assert.match(message,/materials, sizes, stock, minimum order/);
+      assert.match(message,page==='jempol.html'?/Pattern 03/:/MK Mesh White/);
+      assert.match(d.querySelector('.product-confirmation').textContent,/not a confirmed minimum order/);
+    }finally{dom.window.close();}
+  }
+});
+
+test('responsive image candidates exist, are real WebP and include lightweight thumbnails',()=>{
+  for(const [source,entry] of Object.entries(imageManifest)){
+    assert.ok(existsSync(new URL('../dist/'+source,import.meta.url)));
+    for(const variant of entry.variants){
+      const bytes=readFileSync(new URL('../dist/'+variant.src,import.meta.url));
+      assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
+      assert.equal(bytes.length,variant.bytes);
+    }
+  }
+  const hero=imageManifest['assets/hero.webp'],kids=imageManifest['assets/kids.webp'];
+  assert.ok(hero.variants.at(-1).bytes<hero.originalBytes*.25);
+  assert.ok(kids.variants[0].bytes<30000);
+  const dom=new JSDOM(read('index.html'));
+  try{
+    const thumb=dom.window.document.querySelector('[data-family-card="kids"] img');
+    assert.equal(thumb.sizes,'80px');assert.match(thumb.srcset,/160w/);assert.equal(thumb.getAttribute('loading'),'lazy');
+    const heroImage=dom.window.document.querySelector('.hero-art img');
+    assert.ok(heroImage.srcset);assert.equal(heroImage.getAttribute('fetchpriority'),'high');
+  }finally{dom.window.close();}
+});
+
+test('changing photos also changes responsive candidates for every MK colour and Jempol pattern',()=>{
+  for(const family of catalog.families.slice(0,3)){
+    const {dom,d}=setup(family.file);
+    try{
+      for(const product of catalog.familyProducts(family.id)){
+        d.querySelector(`[data-detail-product="${product.id}"]`).click();
+        const candidates=d.querySelector('#detail-photo').srcset;
+        for(const variant of imageManifest[product.image].variants)assert.ok(candidates.includes(variant.src));
+      }
+    }finally{dom.window.close();}
+  }
+  const {dom,d}=setup('jempol.html');
+  try{
+    d.querySelector('[data-detail-variant="pattern"]').click();
+    for(const pattern of core.splitPatterns){
+      d.querySelector(`[data-detail-pattern="${pattern.id}"]`).click();
+      for(const variant of imageManifest[pattern.image].variants)assert.ok(d.querySelector('#detail-photo').srcset.includes(variant.src));
+    }
+    d.querySelector('[data-detail-variant="sole-white"]').click();
+    assert.ok(d.querySelector('#detail-photo').srcset.includes(imageManifest[core.splitPhotos['sole-white']].variants[0].src));
+  }finally{dom.window.close();}
+});
 
 test('all public pages are indexable with unique metadata and stable production canonicals in both languages',()=>{
   const titles=new Set(), descriptions=new Set();
