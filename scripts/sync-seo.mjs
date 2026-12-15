@@ -8,8 +8,8 @@ const dist = new URL('../dist/', import.meta.url);
 const pages = [
   {
     file: 'index.html', name: 'Feelsoft',
-    id: ['Feelsoft | Pabrik & Grosir Kaos Kaki per Lusin', 'Kaus kaki sangat lembut dari pabrik Feelsoft, grosir per lusin. Pilih motif, polos, pendek, jempol, anak, dan sekolah custom. Pengiriman Indonesia & dunia.'],
-    en: ['Feelsoft | Wholesale Socks Direct from the Manufacturer', 'Exceptionally soft Feelsoft socks, wholesale by the dozen. Explore patterned, plain, short, split-toe, kids and custom school socks. Worldwide shipping.'],
+    id: ['Feelsoft | Pabrik & Grosir Kaos Kaki per Lusin', 'Kaus kaki Feelsoft dengan sentuhan lembut, grosir per lusin langsung dari produsen. Pilihan motif, polos, jempol, anak, dan sekolah custom. Kirim seluruh dunia.'],
+    en: ['Feelsoft | Wholesale Socks Direct from the Manufacturer', 'Soft Feelsoft socks for everyday comfort, wholesale by the dozen. Explore patterned, plain, short, split-toe, kids and custom school socks. Worldwide shipping.'],
   },
   {
     file: 'casual.html', name: 'MK Casual',

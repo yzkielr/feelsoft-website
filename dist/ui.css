@@ -45,8 +45,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline-color: #2
 .hero h1 { font-size: clamp(2.8rem, 4.25vw, 4.1rem); line-height: 1.1; letter-spacing: -.055em; }
 .hero h1 > em { font-size: .91em; color: #4778a5; margin-top: 12px; }
 .hero-description { max-width: 440px; font-size: 1rem; line-height: 1.8; margin-top: 25px; }
-.softness-headline { display: block; font-size: 1.375rem; font-weight: 700; line-height: 1.35; letter-spacing: -.025em; color: var(--ink); margin-bottom: 10px; }
-.detail-softness { display: block; margin-top: 16px; padding: 13px 16px; font-size: 1rem; line-height: 1.6; color: var(--ink); background: #edf4fa; border-left: 3px solid #477fae; border-radius: 0 10px 10px 0; }
 .hero-actions { gap: 12px; margin-top: 28px; }
 .hero-actions .button { min-height: 50px; }
 .hero-actions .button-outline { background: #ffffffc7; border-color: #bfcfdf; }

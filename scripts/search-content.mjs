@@ -21,8 +21,8 @@ export function updateSearchContent(doc,file){
   // Replacing our own fragments keeps repeated catalogue/SEO builds stable.
   doc.querySelectorAll('[data-search-content]').forEach(el=>el.remove());
   if(file==='about.html')doc.querySelector('.info-prose').insertAdjacentHTML('afterbegin',section(
-    'kelembutan-feelsoft','Feelsoft, selembut namanya.','Feelsoft. Soft by name, soft by feel.',
-    p('Kaos kaki Feelsoft sangat lembut, untuk kenyamanan di setiap langkah. Nama Feelsoft mencerminkan kelembutan yang ingin kami hadirkan saat Anda memakainya. Kenali pilihan model melalui foto dan detail koleksi, lalu diskusikan kebutuhan grosir Anda bersama tim kami.','Feelsoft socks are exceptionally soft, bringing comfort to every step. Our name reflects the softness we want you to feel when you wear them. Explore the styles through our collection photos and details, then discuss your wholesale needs with our team.')
+    'kelembutan-feelsoft','Kenyamanan dalam setiap koleksi.','Comfort in every collection.',
+    p('Feelsoft menghadirkan kaus kaki yang terasa lembut di kaki, untuk menemani keseharian dengan nyaman. Dari motif yang memberi karakter hingga model polos yang mudah dipadukan, kelembutan menjadi bagian dari pengalaman memakai koleksi kami. Temukan pilihan yang sesuai untuk pelanggan Anda melalui foto dan detail setiap produk.','Feelsoft socks bring a soft feel to everyday wear. From designs that add character to plain styles that are easy to pair, softness is part of the experience of wearing our collections. Explore the photos and product details to find the right choices for your customers.')
   )+section(
     'pabrik-kaos-kaki','Memesan langsung dari pabrik kaos kaki.','Ordering directly from a sock manufacturer.',
     p('Feelsoft melayani kebutuhan grosir kaos kaki langsung dari produsen. Katalog kami memuat pilihan model, foto produk, dan harga per lusin agar Anda dapat menyiapkan kebutuhan stok toko maupun pesanan sekolah custom.','Feelsoft supplies wholesale socks directly from the manufacturer. Our catalogue includes styles, product photos and prices per dozen to help you plan shop stock or custom school orders.')+
