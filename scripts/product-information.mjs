@@ -8,7 +8,7 @@ const collectionContext = {
   casual: {
     title: ['Kaos kaki motif untuk pilihan stok grosir', 'Socks with designs for your wholesale selection'],
     paragraphs: [
-      ['MK Casual adalah pilihan kaos kaki motif atau bergambar dalam katalog Feelsoft. Pilih Mix Cokelat, Mix, Hitam, Navy, Abu Tua, atau Abu Muda untuk melihat foto produk yang sesuai. Nama warna menunjukkan pilihan dalam koleksi bergambar ini.', 'MK Casual is the Feelsoft collection of socks with motifs or designs. Choose Brown Mix, Mix, Black, Navy, Dark Grey or Light Grey to view the matching product photo. Each colour belongs to this collection of socks with designs.'],
+      ['MK Casual adalah koleksi kaos kaki dengan beragam gambar dan motif dari Feelsoft. Pilih Mix Cokelat, Mix, Hitam, Navy, Abu Tua, atau Abu Muda untuk melihat foto produk yang sesuai. Nama warna menunjukkan pilihan dalam koleksi bergambar ini.', 'MK Casual is the Feelsoft sock collection featuring a variety of designs and patterns. Choose Brown Mix, Mix, Black, Navy, Dark Grey or Light Grey to view the matching product photo. Each colour belongs to this collection of socks with designs.'],
       ['Untuk stok toko, tentukan warna dan jumlah lusin yang dibutuhkan. Konfirmasikan ukuran, bahan, serta ketentuan campur warna kepada tim Feelsoft sebelum memesan.', 'For your shop stock, decide on the colours and number of dozens you need. Confirm sizes, materials and mixed-colour arrangements with Feelsoft before ordering.']
     ]
   },
