@@ -11,6 +11,7 @@ body.motion-home { --scene-blue: #063e79; }
 .hero-stamp { position: absolute; bottom: 8%; right: -2%; z-index: 3; width: 140px; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; background: var(--ink); color: white; border-radius: 50%; text-align: center; box-shadow: 0 8px 30px #163a5a20; }
 .hero-stamp svg { width: 30px; height: 30px; }
 .hero-stamp span { font-size: .875rem; line-height: 1.35; }
+.hero-stamp strong { display: inline-block; font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
 .motion-home .hero-description { max-width: 400px; }
 .hero-scroll-cue { display: flex; align-items: center; gap: 10px; font-size: .8125rem; color: var(--muted); margin-top: 26px; }
 .scroll-track { width: 14px; height: 28px; border: 1px solid #8aa2b6; border-radius: 20px; display: block; position: relative; }

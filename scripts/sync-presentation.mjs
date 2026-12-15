@@ -18,6 +18,7 @@ export function syncPresentation() {
     if (mobileMenu?.querySelector('[data-contact]')) mobileMenu.append(mobileMenu.querySelector('[data-contact]'));
 
     if (file === 'index.html') {
+      doc.querySelector('.hero-description').innerHTML='<strong class="softness-headline">Sangat lembut. Seperti namanya.</strong><span>Rasakan kelembutan khas Feelsoft di setiap langkah. Pilih koleksi favorit Anda, tersedia grosir per lusin langsung dari produsen.</span>';
       const oldArt = doc.querySelector('.hero-art');
       const figure = doc.createElement('figure'); figure.className = 'hero-art';
       figure.append(oldArt.querySelector('img'));
@@ -43,7 +44,9 @@ export function syncPresentation() {
     }
 
     doc.querySelectorAll('.mobile-order-bar').forEach(el => el.remove());
+    doc.querySelectorAll('.detail-softness').forEach(el => el.remove());
     if (doc.body.dataset.page === 'detail') {
+      doc.querySelector('#detail-description').insertAdjacentHTML('afterend',copy('p','<strong>Sangat lembut.</strong> Khas Feelsoft.','<strong>Exceptionally soft.</strong> True to the Feelsoft name.','class="detail-softness"'));
       const bar = doc.createElement('aside'); bar.className = 'mobile-order-bar';
       bar.hidden = true;
       bar.setAttribute('aria-label','Ringkasan pilihan / Selection summary');

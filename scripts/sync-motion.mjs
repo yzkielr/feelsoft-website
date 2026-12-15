@@ -24,7 +24,7 @@ export function syncMotion() {
       const stage=doc.createElement('div');stage.className='hero-stage';
       art.before(stage);stage.append(art);
       stage.insertAdjacentHTML('afterbegin','<div class="hero-orbit" aria-hidden="true"></div><span class="hero-backdrop" aria-hidden="true">SOFT.</span>');
-      stage.insertAdjacentHTML('beforeend',`<div class="hero-stamp" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M6 6l20 20M6 26L26 6"/></svg>${copy('span','Langsung<br>dari produsen','Direct from<br>the manufacturer')}</div>`);
+      stage.insertAdjacentHTML('beforeend',`<div class="hero-stamp" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M6 6l20 20M6 26L26 6"/></svg>${copy('span','Sangat<br><strong>lembut.</strong>','Exceptionally<br><strong>soft.</strong>')}</div>`);
       hero.querySelector('.hero-scroll-cue')?.remove();
       hero.querySelector('.hero-copy').insertAdjacentHTML('beforeend',`<p class="hero-scroll-cue"><span class="scroll-track" aria-hidden="true"><i></i></span>${copy('span','Scroll untuk jelajahi','Scroll to explore')}</p>`);
       doc.querySelector('.motion-story')?.remove();

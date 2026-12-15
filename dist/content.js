@@ -42,7 +42,7 @@ export const en = {
   skip: 'Skip to content', announcement: 'Wholesale socks, direct from the manufacturer.', shipShort: 'Shipping across Indonesia & worldwide',
   navCollection: 'Collection', navPrices: 'Price list', navAbout: 'About us', contact: 'Let’s talk', navLabel: 'Main navigation', menuLabel: 'Open menu',
   heroEyebrow: 'WHOLESALE SOCKS, BY FEELSOFT', heroLine1: 'Comfort for every step.', heroLine2: 'Direct from the manufacturer.',
-  heroDescription: 'Bring more choice to your customers. Shop socks by the dozen, tell us what you need, and ship wherever your business takes you.',
+  heroDescription: '<strong class="softness-headline">Exceptionally soft. True to its name.</strong><span>Feel the softness of Feelsoft with every step. Explore your favourite styles, available wholesale by the dozen, direct from the manufacturer.</span>',
   explore: 'Explore the collection', seePrices: 'View price list', dozenTitle: 'One dozen. More possibilities.', dozenSub: 'All prices & orders are by the dozen.',
   heroAlt: 'Grey and navy socks with small patterns, arranged on green display platforms', conceptImage: 'Concept visual · not actual product photography',
   kidsCollection: 'The kids’ collection', perDozen: '/ dozen', benefitDozen: 'Clear pricing by the dozen', benefitContact: 'Talk directly on WhatsApp', benefitShipping: 'Worldwide shipping',
