@@ -7,6 +7,7 @@ import { syncInformation } from './sync-information.mjs';
 import { syncContact } from './sync-contact.mjs';
 import { productInformation } from './product-information.mjs';
 import { optimizeImages } from './optimize-images.mjs';
+import { syncPresentation } from './sync-presentation.mjs';
 
 const root = new URL('../', import.meta.url);
 const homePath = new URL('dist/index.html', root);
@@ -106,4 +107,5 @@ for(const family of families) {
 console.log(`Generated a compact homepage, ${families.length} product-detail pages and a separate complete price list.`);
 syncInformation();
 syncSeo();
+syncPresentation();
 await optimizeImages();

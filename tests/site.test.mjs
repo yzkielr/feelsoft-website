@@ -94,7 +94,7 @@ test('responsive image candidates exist, are real WebP and include lightweight t
   const dom=new JSDOM(read('index.html'));
   try{
     const thumb=dom.window.document.querySelector('[data-family-card="kids"] img');
-    assert.equal(thumb.sizes,'80px');assert.match(thumb.srcset,/160w/);assert.equal(thumb.getAttribute('loading'),'lazy');
+    assert.match(thumb.sizes,/116px/);assert.match(thumb.srcset,/160w/);assert.equal(thumb.getAttribute('loading'),'lazy');
     const heroImage=dom.window.document.querySelector('.hero-art img');
     assert.ok(heroImage.srcset);assert.equal(heroImage.getAttribute('fetchpriority'),'high');
   }finally{dom.window.close();}
@@ -430,4 +430,41 @@ test('dedicated price list retains all 30 prices plus a school quote, estimator 
     assert.equal(text.split('\r\n').filter(line=>/^"MK /.test(line)).length,14);
     if(language==='en')assert.match(text,/Indicative conversion/);else{assert.match(text,/"MK Mesh Putih".*"26500"/);assert.match(text,/"MK Casual Mix Cokelat".*"25500"/);}
   }finally{dom.window.close();}}
+});
+
+
+test('mobile order summary follows the selection, quantity, language and validation before opening the existing form',()=>{
+  for(const page of ['mesh.html','jempol.html','sekolah.html']){
+    const {dom,d,event}=setup(page);
+    try{
+      if(page==='mesh.html') d.querySelector('[data-detail-product="mesh-white"]').click();
+      if(page==='jempol.html'){
+        d.querySelector('[data-detail-variant="pattern"]').click();
+        d.querySelector('[data-detail-pattern="03"]').click();
+        d.querySelector('[data-detail-size="L"]').click();
+      }
+      event('#detail-quantity','12');
+      const mobile=d.querySelector('#mobile-detail-order');
+      assert.equal(d.querySelector('.mobile-order-bar').hidden,false);
+      for(const language of ['id','en']){
+        d.querySelector('[data-lang="'+language+'"]').click();
+        assert.equal(d.querySelector('#mobile-detail-total').textContent,d.querySelector('#detail-total').textContent);
+        assert.equal(d.querySelector('#mobile-detail-selection').textContent,d.querySelector('#detail-selected').textContent);
+        if(page==='sekolah.html')assert.equal(d.querySelector('#mobile-detail-total').textContent,core.money(null,language));
+      }
+      event('#detail-quantity','0');
+      assert.equal(mobile.disabled,true);mobile.click();assert.equal(d.querySelector('#order-dialog').open,false);
+      event('#detail-quantity','12');
+      mobile.click();assert.equal(d.querySelector('#order-dialog').open,true);
+      assert.equal(d.querySelector('#order-quantity').value,'12');
+      assert.equal(d.querySelector('#order-product').value,page==='mesh.html'?'mesh-white':page==='jempol.html'?'split':'school');
+      if(page==='jempol.html'){
+        assert.equal(d.querySelector('#order-pattern').value,'03');
+        assert.equal(d.querySelector('#order-size').value,'L');
+      }
+      d.querySelector('.close-dialog').click();
+      assert.equal(d.querySelector('#order-dialog').open,false);
+      assert.equal(d.body.classList.contains('dialog-open'),false);
+    }finally{dom.window.close();}
+  }
 });

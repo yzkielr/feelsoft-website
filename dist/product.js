@@ -66,6 +66,15 @@ function updateDetail() {
     dq('#detail-error').textContent=language==='en'?'Enter a whole number between 1 and 100,000 dozen.':'Masukkan jumlah bulat antara 1–100.000 lusin.';
     dq('#detail-minus').disabled=false;dq('#detail-plus').disabled=false;
   }
+  const mobileOrder=dq('#mobile-detail-order');
+  if(mobileOrder) {
+    mobileOrder.disabled=dq('#detail-order').disabled;
+    dq('#mobile-detail-total').textContent=dq('#detail-total').textContent;
+    const selection=dq('#mobile-detail-selection');
+    selection.textContent=dq('#detail-selected').textContent;
+    selection.title=selection.textContent;
+    dq('.mobile-order-bar').hidden=false;
+  }
   const url=new URL(location.href);
   if(family.id==='split'){url.searchParams.set('variant',selectedVariant);url.searchParams.set('size',selectedSize);url.searchParams.delete('product');if(selectedVariant==='pattern')url.searchParams.set('pattern',selectedPattern);else url.searchParams.delete('pattern');}
   else{url.searchParams.set('product',selectedId);url.searchParams.delete('variant');url.searchParams.delete('size');}
@@ -82,6 +91,9 @@ for(const [selector,delta] of [['#detail-minus',-1],['#detail-plus',1]]) dq(sele
 });
 dq('#detail-order').addEventListener('click',()=>{
   try{openOrder(selectedId,parseQuantity(dq('#detail-quantity').value),selectedVariant,selectedSize,selectedVariant==='pattern'?selectedPattern:'');}catch{updateDetail();}
+});
+dq('#mobile-detail-order')?.addEventListener('click',()=>{
+  if(!dq('#detail-order').disabled) dq('#detail-order').click();
 });
 document.addEventListener('feelsoft:language',updateDetail);
 window.addEventListener('pageshow',updateDetail);
