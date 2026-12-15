@@ -46,6 +46,7 @@ export async function optimizeImages() {
       const full = item.variants.at(-1);
       let sizes = '(max-width: 900px) calc(100vw - 40px), 620px';
       if (img.closest('.secondary-family-card')) sizes = '(max-width: 380px) 96px, (max-width: 640px) 116px, (max-width: 850px) 30vw, 420px';
+      else if (img.closest('.story-product')) sizes = '(max-width: 640px) 42vw, 290px';
       else if (img.closest('.table-product')) sizes = '52px';
       else if (img.closest('.pattern-options')) sizes = '(max-width: 640px) 22vw, 140px';
       else if (img.closest('.family-card')) sizes = '(max-width: 640px) calc(100vw - 74px), (max-width: 1023px) 580px, 620px';

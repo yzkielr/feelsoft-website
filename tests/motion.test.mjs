@@ -29,6 +29,7 @@ function fixture({width=1440,height=900,reduced=false,fine=true,paused=false,app
   const box=(top,left,w,h)=>({top,left,right:left+w,bottom:top+h,width:w,height:h,x:left,y:top});
   const rect=(selector,y,h,w=width-80)=>{const el=doc.querySelector(selector);el.getBoundingClientRect=()=>box(y-win.scrollY,40,w,h);Object.defineProperty(el,'offsetHeight',{get:()=>h});return el;};
   rect('.hero',140,700);rect('.hero-art',200,540,540);rect('.motion-story',1000,700);rect('.shipping',6200,500);
+  rect('.story-deck',1300,500);rect('.closing',7200,700);
   const runway=doc.querySelector('.collection-runway'),pin=doc.querySelector('.collection-pin'),viewport=doc.querySelector('.collection-window'),track=doc.querySelector('.family-grid');
   const cards=[...track.children];
   const cardWidth=()=>win.innerWidth>=1024?1000:win.innerWidth-74;
@@ -83,6 +84,51 @@ test('keyboard focus brings an offscreen collection into view',()=>{
     f.cards[2].querySelector('a').focus();f.flush();
     assert.equal(f.win.scrollY,3764);assert.equal(f.scrolls.at(-1).behavior,'instant');
     assert.equal(f.doc.activeElement,f.cards[2].querySelector('a'));
+  }finally{f.close();}
+});
+
+test('the product fan, section opening and closing wordmark follow scroll in both directions',()=>{
+  const f=fixture();
+  try{
+    const deck=f.doc.querySelector('.story-deck'),story=f.doc.querySelector('.motion-story'),closing=f.doc.querySelector('.closing');
+    assert.equal(deck.style.getPropertyValue('--deck-open'),'0');
+    f.win.scrollTo({top:800});f.flush();
+    const halfway=Number(deck.style.getPropertyValue('--deck-open'));
+    assert.ok(halfway>0&&halfway<1);
+    f.win.scrollTo({top:1200});f.flush();
+    assert.equal(deck.style.getPropertyValue('--deck-open'),'1');
+    assert.equal(story.style.getPropertyValue('--story-open'),'1');
+    f.win.scrollTo({top:7200});f.flush();
+    assert.equal(closing.style.getPropertyValue('--closing-progress'),'1');
+    f.win.scrollTo({top:0});f.flush();
+    assert.equal(deck.style.getPropertyValue('--deck-open'),'0');
+    assert.equal(closing.style.getPropertyValue('--closing-progress'),'0');
+    f.doc.querySelector('[data-motion-toggle]').click();f.flush();
+    f.win.scrollTo({top:1200});f.flush();
+    assert.equal(deck.style.getPropertyValue('--deck-open'),'0','paused animations do not keep processing scroll');
+    assert.equal(f.doc.body.classList.contains('motion-enabled'),false);
+  }finally{f.close();}
+});
+
+test('the photographic fan uses real catalogue photos and its links navigate to the matching MK collection',()=>{
+  const f=fixture({app:true});
+  try{
+    for(const [index,family] of catalog.families.slice(0,3).entries()){
+      const link=f.doc.querySelector(`[data-story-card="${family.id}"]`);
+      assert.equal(link.querySelector('img').getAttribute('src'),family.image);
+      assert.match(link.querySelector('img').sizes,/290px/);
+      assert.equal(link.querySelector('img').loading||link.querySelector('img').getAttribute('loading'),'lazy');
+      link.click();f.flush();
+      assert.equal(f.win.scrollY,1988+Math.min(f.cards[index].offsetLeft,1776));
+      assert.equal(f.doc.querySelector(`[data-rail-step="${index}"]`).getAttribute('aria-pressed'),'true');
+    }
+    f.doc.querySelector('[data-lang="en"]').click();f.flush();
+    assert.match(f.doc.querySelector('[data-story-card="casual"]').textContent,/With designs/);
+    assert.match(f.doc.querySelector('[data-story-card="mini"]').textContent,/Shorter cut/);
+    assert.equal(f.doc.querySelectorAll('.hero-stage').length,1);
+    assert.equal(f.doc.querySelectorAll('.hero-art').length,1);
+    assert.match(f.doc.querySelector('.hero-art img').getAttribute('src'),/^assets\/hero\.webp/);
+    assert.equal(f.doc.querySelector('.closing-wordmark').getAttribute('aria-hidden'),'true');
   }finally{f.close();}
 });
 
@@ -181,6 +227,9 @@ test('motion is homepage-only and generated documents keep a single accessible c
         assert.equal(doc.querySelectorAll('script[src="motion.js"]').length,1);
         assert.equal(doc.querySelector('[data-motion-toggle]').hidden,true);
         assert.equal(doc.querySelectorAll('.family-grid').length,1);
+        assert.equal(doc.querySelectorAll('.hero-stage').length,1);
+        assert.equal(doc.querySelectorAll('.closing-wordmark').length,1);
+        assert.equal(doc.querySelectorAll('[data-story-card]').length,3);
       }else{
         assert.equal(doc.querySelectorAll('[data-motion-asset],.motion-story,.motion-toggle,.collection-runway').length,0,file);
         assert.equal(doc.body.classList.contains('motion-home'),false,file);

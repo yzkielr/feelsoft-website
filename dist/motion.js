@@ -4,6 +4,7 @@ export function initMotion({win=window, doc=document, loadSmoother=()=>import('.
   if(doc.body.dataset.page!=='home') return null;
   const body=doc.body, root=doc.documentElement;
   const hero=doc.querySelector('.hero'), art=doc.querySelector('.hero-art'), story=doc.querySelector('.motion-story');
+  const deck=doc.querySelector('.story-deck'), closing=doc.querySelector('.closing');
   const runway=doc.querySelector('.collection-runway'), pin=doc.querySelector('.collection-pin');
   const viewport=doc.querySelector('.collection-window'), track=doc.querySelector('.family-grid');
   const cards=[...track.children], nav=[...doc.querySelectorAll('[data-rail-step]')];
@@ -78,7 +79,7 @@ export function initMotion({win=window, doc=document, loadSmoother=()=>import('.
     const travel=pinned?Math.max(0,track.scrollWidth-viewport.clientWidth):0;
     const height=pin.getBoundingClientRect().height||Math.min(740,win.innerHeight-144);
     if(pinned)runway.style.height=`${Math.ceil(height+travel)}px`;else runway.style.removeProperty('height');
-    geometry={pinned,start:top(runway)-stickyTop,travel,height,offsets,heroTop:top(hero),heroHeight:hero.offsetHeight||win.innerHeight,storyTop:top(story),storyHeight:story.offsetHeight||win.innerHeight};
+    geometry={pinned,start:top(runway)-stickyTop,travel,height,offsets,heroTop:top(hero),heroHeight:hero.offsetHeight||win.innerHeight,storyTop:top(story),storyHeight:story.offsetHeight||win.innerHeight,deckTop:top(deck),deckHeight:deck.offsetHeight||500,closingTop:top(closing),closingHeight:closing.offsetHeight||600};
     if(old.pinned&&!pinned){
       track.style.removeProperty('transform');
       if(oldY>=old.start&&oldY<=old.start+old.travel+old.height){
@@ -103,13 +104,21 @@ export function initMotion({win=window, doc=document, loadSmoother=()=>import('.
     hero.style.setProperty('--hero-progress',clamp((y-geometry.heroTop)/(geometry.heroHeight+vh*.25)));
     const storyProgress=clamp((y+vh*.78-geometry.storyTop)/(geometry.storyHeight+vh*.25));
     story.style.setProperty('--story-progress',storyProgress);
-    words.forEach((word,i)=>word.style.setProperty('--word-progress',clamp(storyProgress*(words.length+1)-i*.8)));
+    story.style.setProperty('--story-open',clamp((y+vh*.95-geometry.storyTop)/(vh*.55)));
+    const readingProgress=clamp((y+vh*.8-geometry.storyTop)/(vh*.65));
+    words.forEach((word,i)=>word.style.setProperty('--word-progress',clamp(readingProgress*(words.length+1)-i*.8)));
+    deck.style.setProperty('--deck-open',clamp((y+vh*.88-geometry.deckTop)/Math.max(1,Math.min(vh*.6,geometry.deckHeight*.9))));
+    closing.style.setProperty('--closing-progress',clamp((y+vh*.8-geometry.closingTop)/(Math.min(vh,geometry.closingHeight)*.75)));
     const x=geometry.pinned?clamp(y-geometry.start,0,geometry.travel):viewport.scrollLeft;
     if(geometry.pinned)track.style.transform=`translate3d(${-x}px,0,0)`;
     const index=activeIndex(x);
     nav.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
     pin.style.setProperty('--rail-progress',geometry.pinned?clamp(x/Math.max(1,geometry.travel)):clamp(x/Math.max(1,viewport.scrollWidth-viewport.clientWidth)));
-    cards.forEach((card,i)=>card.style.setProperty('--card-focus',clamp(1-Math.abs((geometry.offsets[i]||0)-x)/Math.max(1,viewport.clientWidth))));
+    cards.forEach((card,i)=>{
+      const relative=((geometry.offsets[i]||0)-x)/Math.max(1,viewport.clientWidth);
+      card.style.setProperty('--card-focus',clamp(1-Math.abs(relative)));
+      card.style.setProperty('--card-travel',clamp(relative,-1,1));
+    });
     doc.querySelector('.shipping-art')?.style.setProperty('--globe-turn',`${clamp((y+vh-top(doc.querySelector('.shipping')))/(vh+400))*35-12}deg`);
   }
   function schedulePaint(){if(!frame&&!destroyed&&enabled)frame=win.requestAnimationFrame(paint);}
