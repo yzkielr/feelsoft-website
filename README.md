@@ -58,6 +58,8 @@ Confirmed collection styles: MK Casual socks feature designs (bergambar); MK Mes
 
 Original uploads keep their existing filenames in `dist/assets/`. `npm run sync:catalog` now also generates genuine WebP variants (160, 480, 800 and up to 1254 pixels) in `dist/assets/optimized/`, with content hashes for cache refresh. Do not replace generated files: replace the original and rerun the command. `npm run optimize:images` can refresh only image variants and responsive HTML. `dist/image-manifest.js` records the source mapping. The original image remains a fallback; responsive browsers load a suitable optimized version. Sharp is used only during generation, not at runtime.
 
+Price-list photos reserve a 52 x 52 pixel slot in both HTML and CSS, with `object-fit: contain`. The optimizer must retain these display dimensions instead of replacing them with the original photo dimensions; responsive candidates stay sized for thumbnails.
+
 General contact links and shipping inquiries open context-specific WhatsApp drafts without a preselected product or quantity. Product ordering still uses its existing confirmation form. `scripts/product-information.mjs` renders confirmed product facts and clearly separates information requiring confirmation; do not invent materials, sizes, minimum quantities or preparation times. Product specification links retain the selected colour, split-toe variant, size and pattern.
 
 ## Presentation layer

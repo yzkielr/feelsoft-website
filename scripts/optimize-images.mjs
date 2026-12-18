@@ -44,17 +44,20 @@ export async function optimizeImages() {
       const item = manifest[img.getAttribute('src').split('?')[0]];
       if (!item) continue;
       const full = item.variants.at(-1);
+      const isTableThumbnail = Boolean(img.closest('.table-product'));
       let sizes = '(max-width: 900px) calc(100vw - 40px), 620px';
       if (img.closest('.secondary-family-card')) sizes = '(max-width: 380px) 96px, (max-width: 640px) 116px, (max-width: 850px) 30vw, 420px';
       else if (img.closest('.story-product')) sizes = '(max-width: 640px) 42vw, 290px';
-      else if (img.closest('.table-product')) sizes = '52px';
+      else if (isTableThumbnail) sizes = '52px';
       else if (img.closest('.pattern-options')) sizes = '(max-width: 640px) 22vw, 140px';
       else if (img.closest('.family-card')) sizes = '(max-width: 640px) calc(100vw - 74px), (max-width: 1023px) 580px, 620px';
       else if (img.getAttribute('src').includes('feelsoft-logo')) sizes = img.classList.contains('about-logo') ? '280px' : '84px';
       img.setAttribute('srcset', item.variants.map(v => `${v.src} ${v.width}w`).join(', '));
       img.setAttribute('sizes', sizes);
-      img.setAttribute('width', String(full.width));
-      img.setAttribute('height', String(full.height));
+      // Table photos reserve a fixed display slot, not the source file dimensions.
+      // Otherwise a 160px responsive candidate expands to 1254px and breaks the table.
+      img.setAttribute('width', String(isTableThumbnail ? 52 : full.width));
+      img.setAttribute('height', String(isTableThumbnail ? 52 : full.height));
       img.setAttribute('decoding', 'async');
     }
     writeFileSync(new URL(file, dist), dom.serialize());

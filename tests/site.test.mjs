@@ -100,6 +100,32 @@ test('responsive image candidates exist, are real WebP and include lightweight t
   }finally{dom.window.close();}
 });
 
+test('price-list photos stay thumbnail-sized instead of enlarging low-resolution candidates',()=>{
+  const dom=new JSDOM(read('pricelist.html'));
+  const d=dom.window.document;
+  try{
+    for(const link of d.querySelectorAll('link[rel="stylesheet"]')){
+      const style=d.createElement('style');
+      style.textContent=read(link.getAttribute('href').split('?')[0]);
+      d.head.append(style);
+    }
+    const photos=[...d.querySelectorAll('.table-product img')];
+    assert.equal(photos.length,2);
+    for(const img of photos){
+      assert.equal(img.width,52,'HTML must reserve a thumbnail even before styles load');
+      assert.equal(img.height,52);
+      assert.equal(img.sizes,'52px');
+      assert.match(img.srcset,/160w/);
+      const style=dom.window.getComputedStyle(img);
+      assert.equal(style.width,'52px');
+      assert.equal(style.height,'52px');
+      assert.equal(style.flexShrink,'0');
+      assert.equal(style.objectFit,'contain');
+    }
+    assert.equal(dom.window.getComputedStyle(d.querySelector('.table-product')).whiteSpace,'normal');
+  }finally{dom.window.close();}
+});
+
 test('changing photos also changes responsive candidates for every MK colour and Jempol pattern',()=>{
   for(const family of catalog.families.slice(0,3)){
     const {dom,d}=setup(family.file);
